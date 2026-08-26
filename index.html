@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MRI Physics 3D Visual Journey</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
       --bg-color: #e3e3e7;
@@ -15,1186 +16,5123 @@
       --text-main: #1f2024;
       --text-muted: #7d828a;
       --accent-dark: #111111;
-      
-      /* Neumorphic Shadows */
-      --shadow-flat: 8px 8px 20px #c5c5ca, -8px -8px 20px #ffffff;
-      --shadow-pressed: inset 3px 3px 6px #c5c5ca, inset -3px -3px 6px #ffffff;
-      --shadow-card: 12px 12px 30px #bebec3, -12px -12px 30px #ffffff, inset 1px 1px 2px rgba(255, 255, 255, 0.8);
-      
-      --font-family: 'Plus Jakarta Sans', 'Readex Pro', -apple-system, sans-serif;
+
+      --shadow-flat:
+        8px 8px 20px #c5c5ca,
+        -8px -8px 20px #ffffff;
+
+      --shadow-pressed:
+        inset 3px 3px 6px #c5c5ca,
+        inset -3px -3px 6px #ffffff;
+
+      --shadow-card:
+        12px 12px 30px #bebec3,
+        -12px -12px 30px #ffffff,
+        inset 1px 1px 2px rgba(255, 255, 255, 0.8);
+
+      --font-family:
+        'Plus Jakarta Sans',
+        'Readex Pro',
+        -apple-system,
+        sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { 
-      width: 100%; 
-      height: 100%; 
-      overflow: hidden; 
-      font-family: var(--font-family); 
-      color: var(--text-main); 
-      background: var(--bg-color); 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-family);
+      color: var(--text-main);
+      background: var(--bg-color);
     }
 
     .app {
-      height: 100vh; 
+      height: 100vh;
+      height: 100dvh;
       position: relative;
       background: var(--bg-color);
-      display: flex; 
-      align-items: center; 
+      display: flex;
+      align-items: center;
       justify-content: center;
-      padding: 24px; 
+      padding: 24px;
       overflow: hidden;
     }
 
-    /* TopBar Neumorphic */
+    /* =========================================================
+       TOP BAR
+       ========================================================= */
+
     .topbar {
-      position: absolute; 
-      top: 24px; 
+      position: absolute;
+      top: 24px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(1100px, 92vw); 
+      width: min(1100px, 92vw);
       height: 60px;
       background: var(--card-bg);
       border-radius: 30px;
-      display: flex; 
-      align-items: center; 
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      padding: 0 28px; 
+      padding: 0 28px;
       z-index: 30;
       box-shadow: var(--shadow-flat);
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .mark { 
-      font-family: var(--font-family); 
-      font-size: 14px; 
-      font-weight: 700; 
-      letter-spacing: -0.02em; 
-      background: var(--text-main); 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mark {
+      font-family: var(--font-family);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: var(--text-main);
       color: #fff;
-      padding: 4px 10px; 
+      padding: 4px 10px;
       border-radius: 12px;
     }
-    .brand strong { font-weight: 700; font-size: 13px; letter-spacing: .05em; color: var(--text-main); }
-    .brand small { color: var(--text-muted); font-weight: 500; font-size: 11px; margin-left: 6px; }
 
-    .status { display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 12px; color: var(--text-muted); }
-    .status i { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.6); }
+    .brand strong {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .05em;
+      color: var(--text-main);
+    }
+
+    .brand small {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .status i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+      flex-shrink: 0;
+    }
 
     .sound {
-      border: none; 
-      background: var(--card-bg); 
+      border: none;
+      background: var(--card-bg);
       box-shadow: var(--shadow-flat);
       border-radius: 20px;
-      padding: 8px 16px; 
-      color: var(--text-main); 
+      padding: 8px 16px;
+      color: var(--text-main);
       font-family: var(--font-family);
-      font-weight: 600; 
-      font-size: 11px; 
-      cursor: pointer; 
+      font-weight: 600;
+      font-size: 11px;
+      cursor: pointer;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
-    .sound:active { box-shadow: var(--shadow-pressed); }
 
-    /* Main Container Neumorphic Frame */
+    .sound:active {
+      box-shadow: var(--shadow-pressed);
+    }
+
+
+    /* =========================================================
+       MAIN CONTAINER
+       ========================================================= */
+
     .stage-container {
-      position: relative; 
-      width: min(1100px, 92vw); 
+      position: relative;
+      width: min(1100px, 92vw);
       height: min(680px, 78vh);
-      background: var(--card-bg); 
-      border-radius: 40px; 
+      background: var(--card-bg);
+      border-radius: 40px;
       box-shadow: var(--shadow-card);
-      overflow: hidden; 
-      display: flex; 
+      overflow: hidden;
+      display: flex;
       flex-direction: column;
     }
 
-    .stage { position: absolute; inset: 0; z-index: 1; }
-    .stage #scene { width: 100%; height: 100%; }
-    .stage canvas { width: 100%; height: 100%; display: block; }
+    .stage {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
 
-    /* Side Card Neumorphic Panel */
+    .stage #scene {
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+
+    /* =========================================================
+       SIDE CARD
+       ========================================================= */
+
     .side-card {
-      position: absolute; 
-      left: 32px; 
+      position: absolute;
+      left: 32px;
       top: 32px;
-      width: min(320px, 32vw); 
-      z-index: 10; 
+      width: min(320px, 32vw);
+      z-index: 10;
       pointer-events: auto;
-      background: rgba(230, 230, 234, 0.85); 
-      backdrop-filter: blur(20px); 
+
+      background: rgba(230, 230, 234, 0.85);
+      backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      padding: 26px; 
-      border-radius: 28px; 
+
+      padding: 26px;
+      border-radius: 28px;
       box-shadow: var(--shadow-flat);
       border: 1px solid rgba(255, 255, 255, 0.6);
     }
 
-    .stage-number { 
-      font-weight: 800; 
-      font-size: 44px; 
-      line-height: 1; 
-      letter-spacing: -0.04em; 
-      color: var(--text-main); 
-      margin-bottom: 8px; 
-    }
-    .side-card span { display: inline-block; color: var(--text-muted); font-weight: 700; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 6px; }
-    .side-card h1 { margin: 4px 0 8px; font-weight: 700; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.25; color: var(--text-main); }
-    .side-card h2 { color: var(--text-muted); font-weight: 400; font-size: 12px; line-height: 1.5; margin-bottom: 14px; }
-    .side-card p { color: var(--text-muted); font-weight: 500; font-size: 11px; line-height: 1.5; }
-    
-    .equation { 
-      margin-top: 16px; 
-      color: var(--text-main); 
-      font-weight: 600; 
-      font-size: 12px; 
-      background: var(--card-bg); 
-      padding: 10px 14px; 
-      border-radius: 14px;
-      box-shadow: var(--shadow-pressed); 
-      display: inline-block;
+    .stage-number {
+      font-weight: 800;
+      font-size: 44px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--text-main);
+      margin-bottom: 8px;
     }
 
-    /* Rail Navigation Neumorphic */
-    .rail {
-      position: absolute; 
-      right: 28px; 
-      top: 50%; 
-      transform: translateY(-50%); 
-      z-index: 10;
-      display: flex; 
-      flex-direction: column; 
-      gap: 8px; 
+    .side-card span {
+      display: inline-block;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .side-card h1 {
+      margin: 4px 0 8px;
+      font-weight: 700;
+      font-size: clamp(18px, 1.4vw, 22px);
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .side-card h2 {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .side-card p {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .equation {
+      margin-top: 16px;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 12px;
       background: var(--card-bg);
-      padding: 12px 8px; 
-      border-radius: 30px; 
+      padding: 10px 14px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-pressed);
+      display: inline-block;
+      max-width: 100%;
+    }
+
+
+    /* =========================================================
+       RAIL NAVIGATION
+       ========================================================= */
+
+    .rail {
+      position: absolute;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      background: var(--card-bg);
+      padding: 12px 8px;
+      border-radius: 30px;
       box-shadow: var(--shadow-flat);
     }
 
     .rail button {
-      border: 0; 
-      background: transparent; 
-      color: var(--text-muted); 
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
       font-family: var(--font-family);
-      font-weight: 600; 
+      font-weight: 600;
       font-size: 11px;
-      cursor: pointer; 
-      width: 30px; 
-      height: 30px; 
-      border-radius: 50%; 
+      cursor: pointer;
+
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+
+      border-radius: 50%;
+
       transition: all 0.25s ease;
-      display: flex; 
-      align-items: center; 
+
+      display: flex;
+      align-items: center;
       justify-content: center;
     }
-    .rail button.active { 
-      background: var(--text-main); 
-      color: #fff; 
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
+
+    .rail button.active {
+      background: var(--text-main);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
     }
 
-    /* Bottom Bar Controls */
+
+    /* =========================================================
+       BOTTOM BAR
+       ========================================================= */
+
     .bottom-bar {
-      position: absolute; 
-      bottom: 24px; 
-      left: 50%; 
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
       transform: translateX(-50%);
-      width: min(800px, 85vw); 
-      z-index: 30; 
-      background: var(--card-bg); 
+
+      width: min(800px, 85vw);
+
+      z-index: 30;
+
+      background: var(--card-bg);
       border-radius: 30px;
-      padding: 12px 24px; 
-      box-shadow: var(--shadow-flat); 
-      display: flex; 
-      align-items: center; 
+
+      padding: 12px 24px;
+
+      box-shadow: var(--shadow-flat);
+
+      display: flex;
+      align-items: center;
       gap: 20px;
     }
 
-    .controls-btns { display: flex; align-items: center; gap: 10px; }
+    .controls-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
     .controls-btns button {
-      border: 0; 
-      background: var(--card-bg); 
+      border: 0;
+      background: var(--card-bg);
       box-shadow: var(--shadow-flat);
-      color: var(--text-main); 
-      width: 36px; 
+      color: var(--text-main);
+
+      width: 36px;
       height: 36px;
-      border-radius: 50%; 
-      font-size: 14px; 
-      cursor: pointer; 
-      display: flex; 
-      align-items: center; 
+      min-width: 36px;
+
+      border-radius: 50%;
+
+      font-size: 14px;
+      cursor: pointer;
+
+      display: flex;
+      align-items: center;
       justify-content: center;
+
       transition: all 0.2s ease;
     }
-    .controls-btns button:active { box-shadow: var(--shadow-pressed); }
-    .controls-btns .play { background: var(--text-main); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 
-    .timeline { flex: 1; }
-    .timeline > div { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--text-muted); font-weight: 600; font-size: 11px; }
-    .timeline input { 
-      width: 100%; 
-      accent-color: var(--text-main); 
-      cursor: pointer; 
-      height: 5px; 
-      border-radius: 3px; 
+    .controls-btns button:active {
+      box-shadow: var(--shadow-pressed);
+    }
+
+    .controls-btns .play {
+      background: var(--text-main);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .timeline {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .timeline > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .timeline > div span,
+    .timeline > div b {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .timeline input {
+      width: 100%;
+      accent-color: var(--text-main);
+      cursor: pointer;
+      height: 5px;
+      border-radius: 3px;
       background: #c5c5ca;
+    }
+
+
+    /* =========================================================
+       TABLET
+       ========================================================= */
+
+    @media (max-width: 900px) {
+
+      .app {
+        padding: 16px;
+      }
+
+      .topbar {
+        top: 16px;
+        width: calc(100% - 32px);
+        height: 56px;
+        padding: 0 20px;
+      }
+
+      .stage-container {
+        width: calc(100% - 32px);
+        height: min(680px, 76vh);
+        border-radius: 34px;
+      }
+
+      .side-card {
+        left: 20px;
+        top: 20px;
+        width: min(300px, 38vw);
+        padding: 20px;
+        border-radius: 24px;
+      }
+
+      .stage-number {
+        font-size: 38px;
+      }
+
+      .rail {
+        right: 18px;
+        padding: 10px 7px;
+      }
+
+      .bottom-bar {
+        width: calc(100% - 80px);
+        max-width: 760px;
+        bottom: 18px;
+        padding: 10px 18px;
+      }
+    }
+
+
+    /* =========================================================
+       MOBILE
+       ========================================================= */
+
+    @media (max-width: 600px) {
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .app {
+        width: 100%;
+        height: 100dvh;
+        min-height: 100vh;
+        padding: 10px;
+        align-items: center;
+        justify-content: center;
+      }
+
+
+      /* ---------- TOP BAR ---------- */
+
+      .topbar {
+        top: 10px;
+        left: 10px;
+        transform: none;
+
+        width: calc(100% - 20px);
+        height: 50px;
+
+        padding: 0 12px;
+        border-radius: 25px;
+
+        gap: 8px;
+      }
+
+      .brand {
+        min-width: 0;
+        gap: 7px;
+      }
+
+      .mark {
+        font-size: 10px;
+        padding: 4px 7px;
+        border-radius: 9px;
+        white-space: nowrap;
+      }
+
+      .brand strong {
+        font-size: 10px;
+      }
+
+      .brand small {
+        font-size: 8px;
+        margin-left: 2px;
+        white-space: nowrap;
+      }
+
+      .status {
+        gap: 7px;
+        font-size: 9px;
+        flex-shrink: 0;
+      }
+
+      .status i {
+        width: 6px;
+        height: 6px;
+      }
+
+      .sound {
+        padding: 6px 9px;
+        border-radius: 15px;
+        font-size: 8px;
+        white-space: nowrap;
+      }
+
+
+      /* ---------- MAIN STAGE ---------- */
+
+      .stage-container {
+        position: absolute;
+
+        left: 10px;
+        top: 70px;
+
+        width: calc(100% - 20px);
+
+        height: calc(100dvh - 150px);
+
+        min-height: 360px;
+
+        border-radius: 26px;
+
+        overflow: hidden;
+      }
+
+      .stage,
+      .stage #scene,
+      .stage canvas {
+        width: 100%;
+        height: 100%;
+      }
+
+
+      /* ---------- INFORMATION CARD ---------- */
+
+      .side-card {
+        left: 10px;
+        top: 10px;
+
+        width: calc(100% - 20px);
+
+        max-height: 165px;
+
+        padding: 13px 15px;
+
+        border-radius: 20px;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        scrollbar-width: thin;
+      }
+
+      .stage-number {
+        font-size: 30px;
+        margin-bottom: 4px;
+      }
+
+      .side-card span {
+        font-size: 8px;
+        margin-bottom: 3px;
+        letter-spacing: .12em;
+      }
+
+      .side-card h1 {
+        margin: 2px 0 5px;
+        font-size: 16px;
+        line-height: 1.2;
+      }
+
+      .side-card h2 {
+        font-size: 10px;
+        line-height: 1.35;
+        margin-bottom: 7px;
+      }
+
+      .side-card p {
+        font-size: 9px;
+        line-height: 1.35;
+      }
+
+      .equation {
+        margin-top: 8px;
+        padding: 7px 10px;
+        border-radius: 11px;
+        font-size: 9px;
+        max-width: 100%;
+      }
+
+
+      /* ---------- MOBILE RAIL ---------- */
+
+      .rail {
+        right: 8px;
+        top: auto;
+        bottom: 10px;
+
+        transform: none;
+
+        width: calc(100% - 16px);
+        max-width: calc(100% - 16px);
+
+        height: 48px;
+
+        flex-direction: row;
+
+        gap: 5px;
+
+        padding: 7px 8px;
+
+        border-radius: 24px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        scrollbar-width: none;
+
+        justify-content: flex-start;
+      }
+
+      .rail::-webkit-scrollbar {
+        display: none;
+      }
+
+      .rail button {
+        flex: 0 0 30px;
+
+        width: 30px;
+        min-width: 30px;
+
+        height: 30px;
+
+        font-size: 9px;
+      }
+
+
+      /* ---------- BOTTOM CONTROLS ---------- */
+
+      .bottom-bar {
+        left: 10px;
+        bottom: 10px;
+
+        transform: none;
+
+        width: calc(100% - 20px);
+
+        min-height: 52px;
+
+        padding: 8px 10px;
+
+        border-radius: 24px;
+
+        gap: 9px;
+
+        z-index: 40;
+      }
+
+      .controls-btns {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .controls-btns button {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        font-size: 13px;
+      }
+
+      .timeline {
+        min-width: 0;
+      }
+
+      .timeline > div {
+        margin-bottom: 4px;
+        font-size: 8px;
+        gap: 5px;
+      }
+
+      .timeline input {
+        height: 5px;
+      }
+    }
+
+
+    /* =========================================================
+       VERY SMALL PHONES
+       ========================================================= */
+
+    @media (max-width: 380px) {
+
+      .topbar {
+        padding: 0 9px;
+      }
+
+      .brand {
+        gap: 5px;
+      }
+
+      .mark {
+        font-size: 8px;
+        padding: 4px 6px;
+      }
+
+      .brand small {
+        display: none;
+      }
+
+      .status {
+        gap: 5px;
+        font-size: 8px;
+      }
+
+      .sound {
+        padding: 5px 7px;
+        font-size: 7px;
+      }
+
+      .stage-container {
+        top: 66px;
+        height: calc(100dvh - 144px);
+      }
+
+      .side-card {
+        max-height: 145px;
+        padding: 11px 12px;
+      }
+
+      .stage-number {
+        font-size: 27px;
+      }
+
+      .side-card h1 {
+        font-size: 14px;
+      }
+
+      .side-card h2 {
+        font-size: 9px;
+      }
+
+      .side-card p {
+        font-size: 8px;
+      }
+
+      .equation {
+        font-size: 8px;
+      }
+
+      .bottom-bar {
+        padding: 7px 8px;
+        gap: 6px;
+      }
+
+      .controls-btns {
+        gap: 4px;
+      }
+
+      .controls-btns button {
+        width: 29px;
+        height: 29px;
+        min-width: 29px;
+        font-size: 12px;
+      }
+    }
+
+
+    /* =========================================================
+       LANDSCAPE PHONES
+       ========================================================= */
+
+    @media (max-width: 900px) and (orientation: landscape) {
+
+      .topbar {
+        top: 7px;
+        height: 42px;
+      }
+
+      .stage-container {
+        top: 57px;
+        height: calc(100dvh - 110px);
+        border-radius: 22px;
+      }
+
+      .side-card {
+        top: 8px;
+        left: 8px;
+
+        width: min(330px, 42vw);
+
+        max-height: calc(100% - 16px);
+
+        padding: 12px 14px;
+      }
+
+      .stage-number {
+        font-size: 27px;
+      }
+
+      .side-card h1 {
+        font-size: 14px;
+      }
+
+      .side-card h2 {
+        font-size: 9px;
+      }
+
+      .side-card p {
+        font-size: 8px;
+      }
+
+      .rail {
+        right: 8px;
+
+        top: 50%;
+        bottom: auto;
+
+        transform: translateY(-50%);
+
+        width: 42px;
+        height: auto;
+        max-height: calc(100% - 30px);
+
+        flex-direction: column;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        padding: 7px 5px;
+
+        border-radius: 22px;
+      }
+
+      .rail button {
+        flex: 0 0 27px;
+
+        width: 27px;
+        min-width: 27px;
+
+        height: 27px;
+      }
+
+      .bottom-bar {
+        bottom: 7px;
+
+        width: min(600px, calc(100% - 110px));
+
+        min-height: 44px;
+
+        padding: 6px 10px;
+      }
+
+      .controls-btns button {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+      }
+
+      .timeline > div {
+        font-size: 8px;
+      }
+    }
+
+
+    /* =========================================================
+       TOUCH DEVICES
+       ========================================================= */
+
+    @media (hover: none) and (pointer: coarse) {
+
+      .rail button,
+      .controls-btns button,
+      .sound {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+
+      .rail button,
+      .controls-btns button {
+        cursor: pointer;
+      }
+
+      input[type="range"] {
+        touch-action: pan-x;
+      }
     }
   </style>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </head>
+
 <body>
+
   <div class="app">
+
     <header class="topbar">
+
       <div class="brand">
+
         <span class="mark">MRI PHYSICS</span>
+
         <div>
           <small>SPATIAL VISUAL JOURNEY</small>
         </div>
+
       </div>
+
       <div class="status">
+
         <i id="statusDot"></i>
+
         <span id="counter">01 / 12</span>
-        <button id="soundToggle" class="sound">SOUND OFF</button>
+
+        <button id="soundToggle" class="sound">
+          SOUND OFF
+        </button>
+
       </div>
+
     </header>
 
+
     <div class="stage-container">
+
       <main class="stage">
+
         <div id="scene"></div>
+
       </main>
 
+
       <aside class="side-card">
-        <div class="stage-number" id="stageNum">01</div>
-        <span id="kicker"># ATOMIC STRUCTURE</span>
-        <h1 id="title">The Hydrogen Atom (H¹)</h1>
-        <h2 id="subtitle">Consisting of a single positively charged proton nucleus and an electron cloud.</h2>
-        <p id="description">Hydrogen Atom → Proton Core + Electron Cloud</p>
-        <div class="equation" id="equation">¹H₁ Nucleus</div>
+
+        <div class="stage-number" id="stageNum">
+          01
+        </div>
+
+        <span id="kicker">
+          # ATOMIC STRUCTURE
+        </span>
+
+        <h1 id="title">
+          The Hydrogen Atom (H¹)
+        </h1>
+
+        <h2 id="subtitle">
+          Consisting of a single positively charged proton nucleus and an electron cloud.
+        </h2>
+
+        <p id="description">
+          Hydrogen Atom → Proton Core + Electron Cloud
+        </p>
+
+        <div class="equation" id="equation">
+          ¹H₁ Nucleus
+        </div>
+
       </aside>
 
+
       <nav class="rail" id="railNav"></nav>
+
     </div>
 
+
     <footer class="bottom-bar">
+
       <div class="controls-btns">
-        <button id="prev" title="Previous">‹</button>
-        <button id="play" class="play" title="Play/Pause">Ⅱ</button>
-        <button id="next" title="Next">›</button>
+
+        <button id="prev" title="Previous">
+          ‹
+        </button>
+
+        <button id="play" class="play" title="Play/Pause">
+          Ⅱ
+        </button>
+
+        <button id="next" title="Next">
+          ›
+        </button>
+
       </div>
+
+
       <div class="timeline">
+
         <div>
-          <span id="motion">PLAYING</span>
-          <b id="timelineLabel">HYDROGEN ATOM</b>
+
+          <span id="motion">
+            PLAYING
+          </span>
+
+          <b id="timelineLabel">
+            HYDROGEN ATOM
+          </b>
+
         </div>
-        <input type="range" id="slider" min="0" max="11" value="0" step="1">
+
+        <input
+          type="range"
+          id="slider"
+          min="0"
+          max="11"
+          value="0"
+          step="1"
+        >
+
       </div>
+
     </footer>
+
   </div>
 
+
   <script>
-    let audioCtx = null, masterGain = null, audioEnabled = false;
-    let rfOscillator = null, rfGain = null;
+
+    /* =========================================================
+       AUDIO SYSTEM
+       ========================================================= */
+
+    let audioCtx = null,
+        masterGain = null,
+        audioEnabled = false;
+
+    let rfOscillator = null,
+        rfGain = null;
+
 
     function initAudio() {
+
       if (audioCtx) return;
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      audioCtx =
+        new (window.AudioContext || window.webkitAudioContext)();
+
       masterGain = audioCtx.createGain();
+
       masterGain.gain.value = 0.65;
+
       masterGain.connect(audioCtx.destination);
+
       audioEnabled = true;
     }
 
+
     function ensureAudio() {
+
       initAudio();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
     }
+
 
     function stopContinuousRf() {
+
       if (rfOscillator) {
+
         try {
-          rfGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
-          rfOscillator.stop(audioCtx.currentTime + 0.12);
-        } catch(e){}
-        rfOscillator = null; rfGain = null;
+
+          rfGain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioCtx.currentTime + 0.1
+          );
+
+          rfOscillator.stop(
+            audioCtx.currentTime + 0.12
+          );
+
+        } catch(e) {}
+
+        rfOscillator = null;
+        rfGain = null;
       }
+
     }
+
 
     function startContinuousRf(freq = 420) {
+
       stopContinuousRf();
+
       if (!audioCtx || !audioEnabled) return;
+
       rfOscillator = audioCtx.createOscillator();
+
       rfGain = audioCtx.createGain();
+
       rfOscillator.type = 'sine';
-      rfOscillator.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      rfGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      rfGain.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + 0.1);
+
+      rfOscillator.frequency.setValueAtTime(
+        freq,
+        audioCtx.currentTime
+      );
+
+      rfGain.gain.setValueAtTime(
+        0.0001,
+        audioCtx.currentTime
+      );
+
+      rfGain.gain.exponentialRampToValueAtTime(
+        0.25,
+        audioCtx.currentTime + 0.1
+      );
+
       rfOscillator.connect(rfGain);
+
       rfGain.connect(masterGain);
+
       rfOscillator.start();
+
     }
 
-    function tone(freq = 440, dur = 0.18, type = 'sine', gain = 0.25) {
+
+    function tone(
+      freq = 440,
+      dur = 0.18,
+      type = 'sine',
+      gain = 0.25
+    ) {
+
       if (!audioCtx || !audioEnabled) return;
-      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = type; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(gain, audioCtx.currentTime + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-      o.connect(g); g.connect(masterGain);
-      o.start(); o.stop(audioCtx.currentTime + dur + 0.03);
+
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+
+      o.type = type;
+
+      o.frequency.setValueAtTime(
+        freq,
+        audioCtx.currentTime
+      );
+
+      g.gain.setValueAtTime(
+        0.0001,
+        audioCtx.currentTime
+      );
+
+      g.gain.exponentialRampToValueAtTime(
+        gain,
+        audioCtx.currentTime + 0.015
+      );
+
+      g.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioCtx.currentTime + dur
+      );
+
+      o.connect(g);
+
+      g.connect(masterGain);
+
+      o.start();
+
+      o.stop(
+        audioCtx.currentTime + dur + 0.03
+      );
+
     }
+
 
     function stageSound(id) {
+
       stopContinuousRf();
+
       if (!audioEnabled) return;
+
       ensureAudio();
-      if (id === 'rf_flip') startContinuousRf(480);
-      else if (id === 'relax_fid') startContinuousRf(320);
-      else if (id === 'slice') startContinuousRf(180);
-      else tone(350, 0.15);
+
+      if (id === 'rf_flip') {
+        startContinuousRf(480);
+      }
+
+      else if (id === 'relax_fid') {
+        startContinuousRf(320);
+      }
+
+      else if (id === 'slice') {
+        startContinuousRf(180);
+      }
+
+      else {
+        tone(350, 0.15);
+      }
+
     }
+
+
+    /* =========================================================
+       STAGE DATA
+       ========================================================= */
 
     const stageData = [
-  {
-    id: 'body',
-    label: '01 / Hydrogen Atom',
-    kicker: '# HYDROGEN ATOM',
-    title: 'The Hydrogen Atom',
-    subtitle: 'Hydrogen is the foundation of MRI. Its nucleus contains a single proton that produces the magnetic signal used for imaging.',
-    description: 'One Proton + One Electron',
-    equation: 'PROTON NUCLEUS'
-  },
 
-  {
-    id: 'proton',
-    label: '02 / Proton Spin',
-    kicker: '# PROTON SPIN & MAGNETIC MOMENT',
-    title: 'The Proton Has Spin',
-    subtitle: 'A hydrogen proton has intrinsic angular momentum called spin. Because it carries positive charge, its spin produces a magnetic moment.',
-    description: 'Spin → Magnetic Moment',
-    equation: 'SPIN → MAGNETIC MOMENT'
-  },
+      {
+        id: 'body',
+        label: '01 / Hydrogen Atom',
+        kicker: '# HYDROGEN ATOM',
+        title: 'The Hydrogen Atom',
+        subtitle:
+          'Hydrogen is the foundation of MRI. Its nucleus contains a single proton that produces the magnetic signal used for imaging.',
+        description:
+          'One Proton + One Electron',
+        equation:
+          'PROTON NUCLEUS'
+      },
 
-  {
-    id: 'thermal',
-    label: '03 / Random Orientation',
-    kicker: '# THERMAL EQUILIBRIUM',
-    title: 'Spins Are Randomly Oriented',
-    subtitle: 'Without an external magnetic field, hydrogen protons point in many different directions, so their magnetic effects largely cancel each other.',
-    description: 'Random Spins → Net Magnetization ≈ 0',
-    equation: 'RANDOM SPIN STATES'
-  },
+      {
+        id: 'proton',
+        label: '02 / Proton Spin',
+        kicker: '# PROTON SPIN & MAGNETIC MOMENT',
+        title: 'The Proton Has Spin',
+        subtitle:
+          'A hydrogen proton has intrinsic angular momentum called spin. Because it carries positive charge, its spin produces a magnetic moment.',
+        description:
+          'Spin → Magnetic Moment',
+        equation:
+          'SPIN → MAGNETIC MOMENT'
+      },
 
-  {
-    id: 'b0',
-    label: '04 / B₀ Alignment',
-    kicker: '# MAIN MAGNETIC FIELD B₀',
-    title: 'B₀ Creates Net Magnetization',
-    subtitle: 'When the main magnetic field B₀ is applied, protons align mainly parallel or anti-parallel to the field and begin to precess.',
-    description: 'Alignment + Precession → Net Magnetization',
-    equation: 'B₀ → ALIGNMENT → NMV'
-  },
+      {
+        id: 'thermal',
+        label: '03 / Random Orientation',
+        kicker: '# THERMAL EQUILIBRIUM',
+        title: 'Spins Are Randomly Oriented',
+        subtitle:
+          'Without an external magnetic field, hydrogen protons point in many different directions, so their magnetic effects largely cancel each other.',
+        description:
+          'Random Spins → Net Magnetization ≈ 0',
+        equation:
+          'RANDOM SPIN STATES'
+      },
 
-  {
-    id: 'larmor',
-    label: '05 / Larmor Precession',
-    kicker: '# LARMOR FREQUENCY',
-    title: 'Protons Precess Around B₀',
-    subtitle: 'The proton spins around its own axis while its magnetic moment precesses around the direction of B₀ at the Larmor frequency.',
-    description: 'Spin + Precession Around B₀',
-    equation: 'SPIN + PRECESSION'
-  },
+      {
+        id: 'b0',
+        label: '04 / B₀ Alignment',
+        kicker: '# MAIN MAGNETIC FIELD B₀',
+        title: 'B₀ Creates Net Magnetization',
+        subtitle:
+          'When the main magnetic field B₀ is applied, protons align mainly parallel or anti-parallel to the field and begin to precess.',
+        description:
+          'Alignment + Precession → Net Magnetization',
+        equation:
+          'B₀ → ALIGNMENT → NMV'
+      },
 
-  {
-    id: 'rf_flip',
-    label: '06 / RF Excitation',
-    kicker: '# RF PULSE & FLIP ANGLE',
-    title: 'RF Pulse Tips the Magnetization',
-    subtitle: 'An RF pulse applied at the Larmor frequency transfers energy to the protons and rotates the net magnetization away from the Z-axis.',
-    description: 'RF Energy → Flip Angle α',
-    equation: 'RF → EXCITATION → FLIP'
-  },
+      {
+        id: 'larmor',
+        label: '05 / Larmor Precession',
+        kicker: '# LARMOR FREQUENCY',
+        title: 'Protons Precess Around B₀',
+        subtitle:
+          'The proton spins around its own axis while its magnetic moment precesses around the direction of B₀ at the Larmor frequency.',
+        description:
+          'Spin + Precession Around B₀',
+        equation:
+          'SPIN + PRECESSION'
+      },
 
-  {
-    id: 'relax_fid',
-    label: '07 / Relaxation & FID',
-    kicker: '# RELAXATION & SIGNAL',
-    title: 'Relaxation Produces the MR Signal',
-    subtitle: 'After the RF pulse stops, transverse magnetization decays while longitudinal magnetization recovers. This changing magnetization produces the MR signal.',
-    description: 'T1 Recovery + T2* Decay → FID',
-    equation: 'RELAXATION → SIGNAL'
-  },
+      {
+        id: 'rf_flip',
+        label: '06 / RF Excitation',
+        kicker: '# RF PULSE & FLIP ANGLE',
+        title: 'RF Pulse Tips the Magnetization',
+        subtitle:
+          'An RF pulse applied at the Larmor frequency transfers energy to the protons and rotates the net magnetization away from the Z-axis.',
+        description:
+          'RF Energy → Flip Angle α',
+        equation:
+          'RF → EXCITATION → FLIP'
+      },
 
-  {
-    id: 'slice',
-    label: '08 / Slice Selection',
-    kicker: '# SLICE SELECTION & GZ',
-    title: 'Gz Selects the Imaging Slice',
-    subtitle: 'The slice-select gradient makes the Larmor frequency vary along the Z-axis. The RF pulse excites only the selected range of frequencies.',
-    description: 'Gz + RF Bandwidth → Selected Slice',
-    equation: 'Gz → SLICE SELECTION'
-  },
+      {
+        id: 'relax_fid',
+        label: '07 / Relaxation & FID',
+        kicker: '# RELAXATION & SIGNAL',
+        title: 'Relaxation Produces the MR Signal',
+        subtitle:
+          'After the RF pulse stops, transverse magnetization decays while longitudinal magnetization recovers. This changing magnetization produces the MR signal.',
+        description:
+          'T1 Recovery + T2* Decay → FID',
+        equation:
+          'RELAXATION → SIGNAL'
+      },
 
-  {
-    id: 'encode',
-    label: '09 / Spatial Encoding',
-    kicker: '# GRADIENT ENCODING',
-    title: 'Gradients Encode Position',
-    subtitle: 'Phase and frequency encoding gradients give each location a unique signal phase and frequency, allowing the system to determine where the signal came from.',
-    description: 'Gx + Gy → Spatial Information',
-    equation: 'PHASE + FREQUENCY ENCODING'
-  },
+      {
+        id: 'slice',
+        label: '08 / Slice Selection',
+        kicker: '# SLICE SELECTION & GZ',
+        title: 'Gz Selects the Imaging Slice',
+        subtitle:
+          'The slice-select gradient makes the Larmor frequency vary along the Z-axis. The RF pulse excites only the selected range of frequencies.',
+        description:
+          'Gz + RF Bandwidth → Selected Slice',
+        equation:
+          'Gz → SLICE SELECTION'
+      },
 
-  {
-    id: 'kspace',
-    label: '10 / K-Space',
-    kicker: '# RAW DATA ACQUISITION',
-    title: 'Signals Fill K-Space',
-    subtitle: 'The encoded MR signals are collected line by line and stored in k-space as spatial-frequency data before image reconstruction.',
-    description: 'Raw MR Data → K-Space',
-    equation: 'RAW DATA → K-SPACE'
-  },
+      {
+        id: 'encode',
+        label: '09 / Spatial Encoding',
+        kicker: '# GRADIENT ENCODING',
+        title: 'Gradients Encode Position',
+        subtitle:
+          'Phase and frequency encoding gradients give each location a unique signal phase and frequency, allowing the system to determine where the signal came from.',
+        description:
+          'Gx + Gy → Spatial Information',
+        equation:
+          'PHASE + FREQUENCY ENCODING'
+      },
 
-  {
-    id: 'image',
-    label: '11 / Image Reconstruction',
-    kicker: '# FOURIER TRANSFORM',
-    title: 'K-Space Becomes an Image',
-    subtitle: 'The inverse Fourier transform converts the spatial-frequency information stored in k-space into the final anatomical MR image.',
-    description: 'K-Space → Fourier Transform → MRI Image',
-    equation: 'K-SPACE → IMAGE'
-  },
+      {
+        id: 'kspace',
+        label: '10 / K-Space',
+        kicker: '# RAW DATA ACQUISITION',
+        title: 'Signals Fill K-Space',
+        subtitle:
+          'The encoded MR signals are collected line by line and stored in k-space as spatial-frequency data before image reconstruction.',
+        description:
+          'Raw MR Data → K-Space',
+        equation:
+          'RAW DATA → K-SPACE'
+      },
 
-  {
-    id: 'summary',
-    label: '12 / Complete MRI Process',
-    kicker: '# THE COMPLETE MRI PHYSICS LOOP',
-    title: 'From Proton to MRI Image',
-    subtitle: 'MRI transforms microscopic proton behavior into a measurable signal, encodes its spatial origin, and reconstructs it into a clinical image.',
-    description: 'Hydrogen → B₀ → RF → Signal → Gradients → K-Space → Image',
-    equation: 'PROTON → SIGNAL → IMAGE'
-  }
-];
+      {
+        id: 'image',
+        label: '11 / Image Reconstruction',
+        kicker: '# FOURIER TRANSFORM',
+        title: 'K-Space Becomes an Image',
+        subtitle:
+          'The inverse Fourier transform converts the spatial-frequency information stored in k-space into the final anatomical MR image.',
+        description:
+          'K-Space → Fourier Transform → MRI Image',
+        equation:
+          'K-SPACE → IMAGE'
+      },
 
-    const container = document.getElementById('scene');
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
-    const targetCamPos = new THREE.Vector3(2.2, 2.0, 8.5);
-    const targetCamLookAt = new THREE.Vector3(0.8, 0, 0);
+      {
+        id: 'summary',
+        label: '12 / Complete MRI Process',
+        kicker: '# THE COMPLETE MRI PHYSICS LOOP',
+        title: 'From Proton to MRI Image',
+        subtitle:
+          'MRI transforms microscopic proton behavior into a measurable signal, encodes its spatial origin, and reconstructs it into a clinical image.',
+        description:
+          'Hydrogen → B₀ → RF → Signal → Gradients → K-Space → Image',
+        equation:
+          'PROTON → SIGNAL → IMAGE'
+      }
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    container.appendChild(renderer.domElement);
+    ];
 
-    const controls = new THREE.OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true; controls.dampingFactor = 0.05;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.95));
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
-    dirLight.position.set(5, 10, 7);
+    /* =========================================================
+       THREE.JS
+       ========================================================= */
+
+    const container =
+      document.getElementById('scene');
+
+    const scene =
+      new THREE.Scene();
+
+    const camera =
+      new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+      );
+
+    const targetCamPos =
+      new THREE.Vector3(
+        2.2,
+        2.0,
+        8.5
+      );
+
+    const targetCamLookAt =
+      new THREE.Vector3(
+        0.8,
+        0,
+        0
+      );
+
+
+    const renderer =
+      new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true
+      });
+
+    renderer.setSize(
+      container.clientWidth,
+      container.clientHeight
+    );
+
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio, 2)
+    );
+
+    container.appendChild(
+      renderer.domElement
+    );
+
+
+    const controls =
+      new THREE.OrbitControls(
+        camera,
+        renderer.domElement
+      );
+
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+
+    scene.add(
+      new THREE.AmbientLight(
+        0xffffff,
+        0.95
+      )
+    );
+
+
+    const dirLight =
+      new THREE.DirectionalLight(
+        0xffffff,
+        0.8
+      );
+
+    dirLight.position.set(
+      5,
+      10,
+      7
+    );
+
     scene.add(dirLight);
 
-    const root = new THREE.Group();
+
+    const root =
+      new THREE.Group();
+
     root.position.x = 0.8;
+
     scene.add(root);
 
-    let dynamicAnimators = [];
-    const COLOR_SAGE = 0x5a9e98, COLOR_ROSE = 0xc58f9c, COLOR_BLUE = 0x4a7c9d, COLOR_MUTED = 0x718586, COLOR_ORANGE = 0xeb984e;
 
-    function create3DLabel(text, color = '#111111', bgColor = 'rgba(230,230,234,0.92)', scaleX = 1.4, scaleY = 0.35) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 384; canvas.height = 80;
-      const ctx = canvas.getContext('2d');
+    let dynamicAnimators = [];
+
+
+    const COLOR_SAGE = 0x5a9e98;
+    const COLOR_ROSE = 0xc58f9c;
+    const COLOR_BLUE = 0x4a7c9d;
+    const COLOR_MUTED = 0x718586;
+    const COLOR_ORANGE = 0xeb984e;
+
+
+    /* =========================================================
+       3D LABEL
+       ========================================================= */
+
+    function create3DLabel(
+      text,
+      color = '#111111',
+      bgColor = 'rgba(230,230,234,0.92)',
+      scaleX = 1.4,
+      scaleY = 0.35
+    ) {
+
+      const canvas =
+        document.createElement('canvas');
+
+      canvas.width = 384;
+      canvas.height = 80;
+
+      const ctx =
+        canvas.getContext('2d');
+
       ctx.fillStyle = bgColor;
-      ctx.roundRect(4, 4, 376, 72, 16);
+
+      ctx.roundRect(
+        4,
+        4,
+        376,
+        72,
+        16
+      );
+
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; ctx.lineWidth = 2;
-      ctx.roundRect(4, 4, 376, 72, 16);
+
+      ctx.strokeStyle =
+        'rgba(255, 255, 255, 0.8)';
+
+      ctx.lineWidth = 2;
+
+      ctx.roundRect(
+        4,
+        4,
+        376,
+        72,
+        16
+      );
+
       ctx.stroke();
-      ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+
+      ctx.font =
+        '600 20px "Plus Jakarta Sans", sans-serif';
+
       ctx.fillStyle = color;
+
       ctx.textAlign = 'center';
+
       ctx.textBaseline = 'middle';
-      ctx.fillText(text, 192, 40);
-      const texture = new THREE.CanvasTexture(canvas);
-      const spriteMat = new THREE.SpriteMaterial({ map: texture });
-      const sprite = new THREE.Sprite(spriteMat);
-      sprite.scale.set(scaleX, scaleY, 1);
+
+      ctx.fillText(
+        text,
+        192,
+        40
+      );
+
+
+      const texture =
+        new THREE.CanvasTexture(canvas);
+
+      const spriteMat =
+        new THREE.SpriteMaterial({
+          map: texture
+        });
+
+      const sprite =
+        new THREE.Sprite(spriteMat);
+
+      sprite.scale.set(
+        scaleX,
+        scaleY,
+        1
+      );
+
       return sprite;
+
     }
+
+
+    /* =========================================================
+       CLEAR ROOT
+       ========================================================= */
 
     function clearRoot() {
+
       dynamicAnimators = [];
-      targetCamPos.set(2.2, 2.0, 8.5);
-      targetCamLookAt.set(0.8, 0, 0);
+
+      targetCamPos.set(
+        2.2,
+        2.0,
+        8.5
+      );
+
+      targetCamLookAt.set(
+        0.8,
+        0,
+        0
+      );
+
+
       while (root.children.length > 0) {
-        const obj = root.children[0];
+
+        const obj =
+          root.children[0];
+
         root.remove(obj);
-        if (obj.geometry) obj.geometry.dispose();
-        if (obj.material) {
-          if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
-          else obj.material.dispose();
+
+        if (obj.geometry) {
+          obj.geometry.dispose();
         }
+
+        if (obj.material) {
+
+          if (Array.isArray(obj.material)) {
+
+            obj.material.forEach(
+              m => m.dispose()
+            );
+
+          } else {
+
+            obj.material.dispose();
+
+          }
+
+        }
+
       }
+
     }
 
-    function createSpinArrowRing(radius = 0.6) {
-      const ringGroup = new THREE.Group();
-      const curve = new THREE.EllipseCurve(0, 0, radius, radius, 0, Math.PI * 1.75, false, 0);
-      const points = curve.getPoints(32);
-      const geometry = new THREE.BufferGeometry().setFromPoints(points.map(p => new THREE.Vector3(p.x, 0, p.y)));
-      const line = new THREE.Line(geometry, new THREE.LineDashedMaterial({ color: 0x111111, dashSize: 0.1, gapSize: 0.05 }));
+
+    /* =========================================================
+       SPIN ARROW
+       ========================================================= */
+
+    function createSpinArrowRing(
+      radius = 0.6
+    ) {
+
+      const ringGroup =
+        new THREE.Group();
+
+      const curve =
+        new THREE.EllipseCurve(
+          0,
+          0,
+          radius,
+          radius,
+          0,
+          Math.PI * 1.75,
+          false,
+          0
+        );
+
+      const points =
+        curve.getPoints(32);
+
+      const geometry =
+        new THREE.BufferGeometry()
+          .setFromPoints(
+            points.map(
+              p =>
+                new THREE.Vector3(
+                  p.x,
+                  0,
+                  p.y
+                )
+            )
+          );
+
+
+      const line =
+        new THREE.Line(
+          geometry,
+          new THREE.LineDashedMaterial({
+            color: 0x111111,
+            dashSize: 0.1,
+            gapSize: 0.05
+          })
+        );
+
       line.computeLineDistances();
+
       ringGroup.add(line);
-      const head = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.16, 8), new THREE.MeshBasicMaterial({ color: 0x111111 }));
-      const endPt = points[points.length - 1];
-      head.position.set(endPt.x, 0, endPt.y);
-      head.rotation.y = -Math.PI / 4;
+
+
+      const head =
+        new THREE.Mesh(
+          new THREE.ConeGeometry(
+            0.06,
+            0.16,
+            8
+          ),
+          new THREE.MeshBasicMaterial({
+            color: 0x111111
+          })
+        );
+
+
+      const endPt =
+        points[points.length - 1];
+
+      head.position.set(
+        endPt.x,
+        0,
+        endPt.y
+      );
+
+      head.rotation.y =
+        -Math.PI / 4;
+
       ringGroup.add(head);
+
       return ringGroup;
+
     }
 
-    function createSpinningProton(color = COLOR_ROSE, radius = 0.35) {
-      const protonGroup = new THREE.Group();
-      const sphere = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 32), new THREE.MeshStandardMaterial({ color: color, roughness: 0.2, metalness: 0.1 }));
+
+    /* =========================================================
+       PROTON
+       ========================================================= */
+
+    function createSpinningProton(
+      color = COLOR_ROSE,
+      radius = 0.35
+    ) {
+
+      const protonGroup =
+        new THREE.Group();
+
+
+      const sphere =
+        new THREE.Mesh(
+          new THREE.SphereGeometry(
+            radius,
+            32,
+            32
+          ),
+          new THREE.MeshStandardMaterial({
+            color: color,
+            roughness: 0.2,
+            metalness: 0.1
+          })
+        );
+
+
       protonGroup.add(sphere);
-      protonGroup.add(new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -radius*1.2, 0), radius * 2.8, COLOR_ORANGE, radius * 0.4, radius * 0.2));
-      const spinRing = createSpinArrowRing(radius * 1.1);
-      spinRing.position.y = radius * 0.95;
+
+
+      protonGroup.add(
+        new THREE.ArrowHelper(
+          new THREE.Vector3(
+            0,
+            1,
+            0
+          ),
+          new THREE.Vector3(
+            0,
+            -radius * 1.2,
+            0
+          ),
+          radius * 2.8,
+          COLOR_ORANGE,
+          radius * 0.4,
+          radius * 0.2
+        )
+      );
+
+
+      const spinRing =
+        createSpinArrowRing(
+          radius * 1.1
+        );
+
+      spinRing.position.y =
+        radius * 0.95;
+
       protonGroup.add(spinRing);
-      return { group: protonGroup, sphere: sphere, spinRing: spinRing };
+
+
+      return {
+        group: protonGroup,
+        sphere: sphere,
+        spinRing: spinRing
+      };
+
     }
+
+
+    /* =========================================================
+       HUMAN MODEL
+       ========================================================= */
 
     function createHumanModel() {
-      const bodyGroup = new THREE.Group();
-      const mat = new THREE.MeshStandardMaterial({ color: 0x8faaa6, roughness: 0.4, transparent: true, opacity: 0.85 });
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 20, 20), mat);
-      head.position.y = 1.9; head.scale.set(0.9, 1.1, 0.9); bodyGroup.add(head);
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.42, 1.4, 20), mat);
-      torso.position.y = 0.9; bodyGroup.add(torso);
-      const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 0.4, 20), mat);
-      pelvis.position.y = 0.0; bodyGroup.add(pelvis);
-      const legLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.12, 1.4, 16), mat);
-      legLeft.position.set(-0.22, -0.9, 0);
-      const legRight = legLeft.clone(); legRight.position.x = 0.22;
-      bodyGroup.add(legLeft, legRight);
-      const armLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 1.2, 16), mat);
-      armLeft.position.set(-0.7, 0.8, 0); armLeft.rotation.z = 0.15;
-      const armRight = armLeft.clone(); armRight.position.x = 0.7; armRight.rotation.z = -0.15;
-      bodyGroup.add(armLeft, armRight);
+
+      const bodyGroup =
+        new THREE.Group();
+
+      const mat =
+        new THREE.MeshStandardMaterial({
+          color: 0x8faaa6,
+          roughness: 0.4,
+          transparent: true,
+          opacity: 0.85
+        });
+
+
+      const head =
+        new THREE.Mesh(
+          new THREE.SphereGeometry(
+            0.38,
+            20,
+            20
+          ),
+          mat
+        );
+
+      head.position.y = 1.9;
+
+      head.scale.set(
+        0.9,
+        1.1,
+        0.9
+      );
+
+      bodyGroup.add(head);
+
+
+      const torso =
+        new THREE.Mesh(
+          new THREE.CylinderGeometry(
+            0.55,
+            0.42,
+            1.4,
+            20
+          ),
+          mat
+        );
+
+      torso.position.y = 0.9;
+
+      bodyGroup.add(torso);
+
+
+      const pelvis =
+        new THREE.Mesh(
+          new THREE.CylinderGeometry(
+            0.42,
+            0.38,
+            0.4,
+            20
+          ),
+          mat
+        );
+
+      pelvis.position.y = 0;
+
+      bodyGroup.add(pelvis);
+
+
+      const legLeft =
+        new THREE.Mesh(
+          new THREE.CylinderGeometry(
+            0.18,
+            0.12,
+            1.4,
+            16
+          ),
+          mat
+        );
+
+      legLeft.position.set(
+        -0.22,
+        -0.9,
+        0
+      );
+
+
+      const legRight =
+        legLeft.clone();
+
+      legRight.position.x =
+        0.22;
+
+
+      bodyGroup.add(
+        legLeft,
+        legRight
+      );
+
+
+      const armLeft =
+        new THREE.Mesh(
+          new THREE.CylinderGeometry(
+            0.13,
+            0.1,
+            1.2,
+            16
+          ),
+          mat
+        );
+
+      armLeft.position.set(
+        -0.7,
+        0.8,
+        0
+      );
+
+      armLeft.rotation.z =
+        0.15;
+
+
+      const armRight =
+        armLeft.clone();
+
+      armRight.position.x =
+        0.7;
+
+      armRight.rotation.z =
+        -0.15;
+
+
+      bodyGroup.add(
+        armLeft,
+        armRight
+      );
+
+
       return bodyGroup;
+
     }
+
+
+    /* =========================================================
+       BRAIN TEXTURE
+       ========================================================= */
 
     function createBrainCanvasTexture() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 256; canvas.height = 256;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, 256, 256);
-      
-      ctx.fillStyle = '#3a3a3a'; ctx.beginPath(); ctx.ellipse(128, 128, 90, 105, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#7a7a7a'; ctx.beginPath(); ctx.ellipse(128, 128, 75, 90, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#d0d0d0'; ctx.beginPath(); ctx.ellipse(128, 128, 55, 70, 0, 0, Math.PI * 2); ctx.fill();
-      
+
+      const canvas =
+        document.createElement('canvas');
+
+      canvas.width = 256;
+      canvas.height = 256;
+
+      const ctx =
+        canvas.getContext('2d');
+
+
       ctx.fillStyle = '#050505';
-      ctx.beginPath(); ctx.ellipse(100, 110, 12, 30, 0.3, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(156, 110, 12, 30, -0.3, 0, Math.PI * 2); ctx.fill();
-      return new THREE.CanvasTexture(canvas);
+
+      ctx.fillRect(
+        0,
+        0,
+        256,
+        256
+      );
+
+
+      ctx.fillStyle = '#3a3a3a';
+
+      ctx.beginPath();
+
+      ctx.ellipse(
+        128,
+        128,
+        90,
+        105,
+        0,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fill();
+
+
+      ctx.fillStyle = '#7a7a7a';
+
+      ctx.beginPath();
+
+      ctx.ellipse(
+        128,
+        128,
+        75,
+        90,
+        0,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fill();
+
+
+      ctx.fillStyle = '#d0d0d0';
+
+      ctx.beginPath();
+
+      ctx.ellipse(
+        128,
+        128,
+        55,
+        70,
+        0,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fill();
+
+
+      ctx.fillStyle = '#050505';
+
+      ctx.beginPath();
+
+      ctx.ellipse(
+        100,
+        110,
+        12,
+        30,
+        0.3,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fill();
+
+
+      ctx.beginPath();
+
+      ctx.ellipse(
+        156,
+        110,
+        12,
+        30,
+        -0.3,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fill();
+
+
+      return new THREE.CanvasTexture(
+        canvas
+      );
+
     }
+
+
+    /* =========================================================
+       STAGE 1
+       ========================================================= */
 
     function buildBody() {
-      const atomGroup = new THREE.Group();
-      const protonObj = createSpinningProton(0x9b59b6, 0.5);
-      atomGroup.add(protonObj.group);
-      atomGroup.add(new THREE.Mesh(new THREE.SphereGeometry(2.2, 32, 32), new THREE.MeshStandardMaterial({ color: COLOR_SAGE, transparent: true, opacity: 0.25 })));
-      const electron = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), new THREE.MeshBasicMaterial({ color: 0x3498db }));
-      atomGroup.add(electron); root.add(atomGroup);
-      dynamicAnimators.push((t) => {
-        protonObj.sphere.rotation.y = t * 3; protonObj.spinRing.rotation.y = t * 3;
-        electron.position.x = Math.cos(t * 2) * 2.2; electron.position.y = Math.sin(t * 2) * 2.2;
-      });
+
+      const atomGroup =
+        new THREE.Group();
+
+      const protonObj =
+        createSpinningProton(
+          0x9b59b6,
+          0.5
+        );
+
+      atomGroup.add(
+        protonObj.group
+      );
+
+
+      atomGroup.add(
+        new THREE.Mesh(
+          new THREE.SphereGeometry(
+            2.2,
+            32,
+            32
+          ),
+          new THREE.MeshStandardMaterial({
+            color: COLOR_SAGE,
+            transparent: true,
+            opacity: 0.25
+          })
+        )
+      );
+
+
+      const electron =
+        new THREE.Mesh(
+          new THREE.SphereGeometry(
+            0.1,
+            16,
+            16
+          ),
+          new THREE.MeshBasicMaterial({
+            color: 0x3498db
+          })
+        );
+
+
+      atomGroup.add(electron);
+
+      root.add(atomGroup);
+
+
+      dynamicAnimators.push(
+        (t) => {
+
+          protonObj.sphere.rotation.y =
+            t * 3;
+
+          protonObj.spinRing.rotation.y =
+            t * 3;
+
+          electron.position.x =
+            Math.cos(t * 2) * 2.2;
+
+          electron.position.y =
+            Math.sin(t * 2) * 2.2;
+
+        }
+      );
+
     }
+
+
+    /* =========================================================
+       STAGE 2
+       ========================================================= */
 
     function buildProton() {
-      const p = createSpinningProton(COLOR_ROSE, 1.0);
+
+      const p =
+        createSpinningProton(
+          COLOR_ROSE,
+          1.0
+        );
+
       root.add(p.group);
-      dynamicAnimators.push((t) => { p.sphere.rotation.y = t * 4; p.spinRing.rotation.y = t * 4; });
+
+      dynamicAnimators.push(
+        (t) => {
+
+          p.sphere.rotation.y =
+            t * 4;
+
+          p.spinRing.rotation.y =
+            t * 4;
+
+        }
+      );
+
     }
+
+
+    /* =========================================================
+       STAGE 3
+       ========================================================= */
 
     function buildThermal() {
-      const group = new THREE.Group();
+
+      const group =
+        new THREE.Group();
+
       const protons = [];
-      for (let x = -2.5; x <= 2.5; x += 1.0) {
-        for (let y = -1.8; y <= 1.8; y += 1.0) {
-          const p = createSpinningProton(COLOR_ROSE, 0.22);
-          const basePos = new THREE.Vector3(x + (Math.random()-0.5)*0.3, y + (Math.random()-0.5)*0.3, (Math.random() - 0.5));
-          p.group.position.copy(basePos);
-          p.group.rotation.set(Math.random()*Math.PI*2, Math.random()*Math.PI*2, Math.random()*Math.PI*2);
+
+
+      for (
+        let x = -2.5;
+        x <= 2.5;
+        x += 1.0
+      ) {
+
+        for (
+          let y = -1.8;
+          y <= 1.8;
+          y += 1.0
+        ) {
+
+          const p =
+            createSpinningProton(
+              COLOR_ROSE,
+              0.22
+            );
+
+
+          const basePos =
+            new THREE.Vector3(
+              x + (Math.random() - 0.5) * 0.3,
+              y + (Math.random() - 0.5) * 0.3,
+              Math.random() - 0.5
+            );
+
+
+          p.group.position.copy(
+            basePos
+          );
+
+
+          p.group.rotation.set(
+            Math.random() * Math.PI * 2,
+            Math.random() * Math.PI * 2,
+            Math.random() * Math.PI * 2
+          );
+
+
           group.add(p.group);
-          protons.push({ p: p, basePos: basePos, phase: Math.random() * Math.PI * 2, speed: 1.5 + Math.random() * 2.0 });
+
+
+          protons.push({
+            p: p,
+            basePos: basePos,
+            phase: Math.random() * Math.PI * 2,
+            speed: 1.5 + Math.random() * 2.0
+          });
+
         }
+
       }
+
+
       root.add(group);
-      dynamicAnimators.push((t) => {
-        protons.forEach(item => {
-          item.p.sphere.rotation.y = t * 5; item.p.spinRing.rotation.y = t * 5;
-          item.p.group.position.x = item.basePos.x + Math.sin(t * item.speed + item.phase) * 0.15;
-          item.p.group.position.y = item.basePos.y + Math.cos(t * item.speed * 1.2 + item.phase) * 0.15;
-          item.p.group.position.z = item.basePos.z + Math.sin(t * item.speed * 0.8 + item.phase) * 0.15;
-        });
-      });
+
+
+      dynamicAnimators.push(
+        (t) => {
+
+          protons.forEach(
+            item => {
+
+              item.p.sphere.rotation.y =
+                t * 5;
+
+              item.p.spinRing.rotation.y =
+                t * 5;
+
+              item.p.group.position.x =
+                item.basePos.x +
+                Math.sin(
+                  t * item.speed +
+                  item.phase
+                ) * 0.15;
+
+              item.p.group.position.y =
+                item.basePos.y +
+                Math.cos(
+                  t * item.speed * 1.2 +
+                  item.phase
+                ) * 0.15;
+
+              item.p.group.position.z =
+                item.basePos.z +
+                Math.sin(
+                  t * item.speed * 0.8 +
+                  item.phase
+                ) * 0.15;
+
+            }
+          );
+
+        }
+      );
+
     }
+
+
+    /* =========================================================
+       STAGE 4
+       ========================================================= */
 
     function buildB0() {
-      const group = new THREE.Group();
-      group.add(new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-3.0, -2.4, 0), 4.8, COLOR_BLUE, 0.5, 0.3));
+
+      const group =
+        new THREE.Group();
+
+
+      group.add(
+        new THREE.ArrowHelper(
+          new THREE.Vector3(0, 1, 0),
+          new THREE.Vector3(-3.0, -2.4, 0),
+          4.8,
+          COLOR_BLUE,
+          0.5,
+          0.3
+        )
+      );
+
+
       const alignedProtons = [];
+
       let count = 0;
-      for (let x = -2.0; x <= 1.5; x += 0.9) {
-        for (let y = -1.6; y <= 1.6; y += 1.0) {
+
+
+      for (
+        let x = -2.0;
+        x <= 1.5;
+        x += 0.9
+      ) {
+
+        for (
+          let y = -1.6;
+          y <= 1.6;
+          y += 1.0
+        ) {
+
           count++;
-          const isUp = count % 4 !== 0;
-          const p = createSpinningProton(isUp ? COLOR_SAGE : COLOR_ROSE, 0.24);
-          const pivot = new THREE.Group();
-          pivot.position.set(x, y, 0);
-          p.group.rotation.z = isUp ? 0.35 : Math.PI - 0.35;
-          pivot.add(p.group); group.add(pivot);
-          alignedProtons.push({ pivot, p });
+
+          const isUp =
+            count % 4 !== 0;
+
+
+          const p =
+            createSpinningProton(
+              isUp
+                ? COLOR_SAGE
+                : COLOR_ROSE,
+              0.24
+            );
+
+
+          const pivot =
+            new THREE.Group();
+
+
+          pivot.position.set(
+            x,
+            y,
+            0
+          );
+
+
+          p.group.rotation.z =
+            isUp
+              ? 0.35
+              : Math.PI - 0.35;
+
+
+          pivot.add(p.group);
+
+          group.add(pivot);
+
+
+          alignedProtons.push({
+            pivot,
+            p
+          });
+
         }
+
       }
-      const nmvGroup = new THREE.Group();
-      nmvGroup.position.set(2.8, -1.8, 0);
-      const nmvShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.2, 16), new THREE.MeshStandardMaterial({ color: 0x111111 }));
-      nmvShaft.position.y = 1.6; nmvGroup.add(nmvShaft);
-      const nmvHead = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.5, 16), new THREE.MeshStandardMaterial({ color: 0x111111 }));
-      nmvHead.position.y = 3.3; nmvGroup.add(nmvHead);
-      group.add(nmvGroup); root.add(group);
-      dynamicAnimators.push((t) => alignedProtons.forEach(item => { item.p.sphere.rotation.y = t*5; item.pivot.rotation.y = t*3; }));
+
+
+      const nmvGroup =
+        new THREE.Group();
+
+      nmvGroup.position.set(
+        2.8,
+        -1.8,
+        0
+      );
+
+
+      const nmvShaft =
+        new THREE.Mesh(
+          new THREE.CylinderGeometry(
+            0.1,
+            0.1,
+            3.2,
+            16
+          ),
+          new THREE.MeshStandardMaterial({
+            color: 0x111111
+          })
+        );
+
+
+      nmvShaft.position.y =
+        1.6;
+
+      nmvGroup.add(nmvShaft);
+
+
+      const nmvHead =
+        new THREE.Mesh(
+          new THREE.ConeGeometry(
+            0.25,
+            0.5,
+            16
+          ),
+          new THREE.MeshStandardMaterial({
+            color: 0x111111
+          })
+        );
+
+
+      nmvHead.position.y =
+        3.3;
+
+      nmvGroup.add(nmvHead);
+
+
+      group.add(nmvGroup);
+
+      root.add(group);
+
+
+      dynamicAnimators.push(
+        (t) =>
+
+          alignedProtons.forEach(
+            item => {
+
+              item.p.sphere.rotation.y =
+                t * 5;
+
+              item.pivot.rotation.y =
+                t * 3;
+
+            }
+          )
+      );
+
     }
+
+
+    /* =========================================================
+       STAGE 5
+       ========================================================= */
 
     function buildLarmor() {
-      const mainPivot = new THREE.Group();
-      const p = createSpinningProton(COLOR_SAGE, 0.65);
-      p.group.rotation.z = 0.45; mainPivot.add(p.group);
-      const radius = Math.sin(0.45) * 1.8;
-      const ringPts = new THREE.EllipseCurve(0, 0, radius, radius, 0, Math.PI * 2, false, 0).getPoints(64);
-      const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts.map(pt => new THREE.Vector3(pt.x, Math.cos(0.45)*1.8, pt.y)));
-      const orbitTrail = new THREE.Line(ringGeo, new THREE.LineDashedMaterial({ color: COLOR_BLUE, dashSize: 0.1, gapSize: 0.08 }));
+
+      const mainPivot =
+        new THREE.Group();
+
+
+      const p =
+        createSpinningProton(
+          COLOR_SAGE,
+          0.65
+        );
+
+
+      p.group.rotation.z =
+        0.45;
+
+
+      mainPivot.add(p.group);
+
+
+      const radius =
+        Math.sin(0.45) * 1.8;
+
+
+      const ringPts =
+        new THREE.EllipseCurve(
+          0,
+          0,
+          radius,
+          radius,
+          0,
+          Math.PI * 2,
+          false,
+          0
+        ).getPoints(64);
+
+
+      const ringGeo =
+        new THREE.BufferGeometry()
+          .setFromPoints(
+            ringPts.map(
+              pt =>
+                new THREE.Vector3(
+                  pt.x,
+                  Math.cos(0.45) * 1.8,
+                  pt.y
+                )
+            )
+          );
+
+
+      const orbitTrail =
+        new THREE.Line(
+          ringGeo,
+          new THREE.LineDashedMaterial({
+            color: COLOR_BLUE,
+            dashSize: 0.1,
+            gapSize: 0.08
+          })
+        );
+
+
       orbitTrail.computeLineDistances();
-      root.add(mainPivot); root.add(orbitTrail);
-      root.add(new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -1.8, 0), 4.0, COLOR_BLUE, 0.3, 0.18));
-      dynamicAnimators.push((t) => { p.sphere.rotation.y = t * 6; p.spinRing.rotation.y = t * 6; mainPivot.rotation.y = t * 3.0; });
+
+
+      root.add(mainPivot);
+      root.add(orbitTrail);
+
+
+      root.add(
+        new THREE.ArrowHelper(
+          new THREE.Vector3(0, 1, 0),
+          new THREE.Vector3(0, -1.8, 0),
+          4.0,
+          COLOR_BLUE,
+          0.3,
+          0.18
+        )
+      );
+
+
+      dynamicAnimators.push(
+        (t) => {
+
+          p.sphere.rotation.y =
+            t * 6;
+
+          p.spinRing.rotation.y =
+            t * 6;
+
+          mainPivot.rotation.y =
+            t * 3.0;
+
+        }
+      );
+
     }
+
+
+    /* =========================================================
+       STAGE 6
+       ========================================================= */
 
     function buildRfFlip() {
-      const container = new THREE.Group();
-      container.add(new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -1.8, 0), 3.8, COLOR_BLUE, 0.3, 0.15));
-      const waveGroup = new THREE.Group();
-      for (let i = 0; i < 30; i++) {
-        const pt = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), new THREE.MeshBasicMaterial({ color: COLOR_ROSE }));
-        pt.position.set(-3.0 + (i * 0.1), 0, 0); waveGroup.add(pt);
+
+      const container =
+        new THREE.Group();
+
+
+      container.add(
+        new THREE.ArrowHelper(
+          new THREE.Vector3(0, 1, 0),
+          new THREE.Vector3(0, -1.8, 0),
+          3.8,
+          COLOR_BLUE,
+          0.3,
+          0.15
+        )
+      );
+
+
+      const waveGroup =
+        new THREE.Group();
+
+
+      for (
+        let i = 0;
+        i < 30;
+        i++
+      ) {
+
+        const pt =
+          new THREE.Mesh(
+            new THREE.SphereGeometry(
+              0.04,
+              8,
+              8
+            ),
+            new THREE.MeshBasicMaterial({
+              color: COLOR_ROSE
+            })
+          );
+
+
+        pt.position.set(
+          -3.0 + i * 0.1,
+          0,
+          0
+        );
+
+
+        waveGroup.add(pt);
+
       }
+
+
       container.add(waveGroup);
-      const pivot = new THREE.Group();
-      const p = createSpinningProton(COLOR_SAGE, 0.65);
-      pivot.add(p.group); container.add(pivot);
-      const arcGeo = new THREE.BufferGeometry();
-      container.add(new THREE.Line(arcGeo, new THREE.LineBasicMaterial({ color: COLOR_ROSE, linewidth: 2 })));
+
+
+      const pivot =
+        new THREE.Group();
+
+
+      const p =
+        createSpinningProton(
+          COLOR_SAGE,
+          0.65
+        );
+
+
+      pivot.add(p.group);
+
+      container.add(pivot);
+
+
+      const arcGeo =
+        new THREE.BufferGeometry();
+
+
+      container.add(
+        new THREE.Line(
+          arcGeo,
+          new THREE.LineBasicMaterial({
+            color: COLOR_ROSE,
+            linewidth: 2
+          })
+        )
+      );
+
+
       root.add(container);
-      dynamicAnimators.push((t) => {
-        p.sphere.rotation.y = t * 5; p.spinRing.rotation.y = t * 5;
-        waveGroup.children.forEach((child, idx) => { child.position.y = Math.sin(t * 8 + idx * 0.3) * 0.4; });
-        const currentAngle = (Math.sin(t * 1.5) * 0.5 + 0.5) * (Math.PI / 2);
-        pivot.rotation.z = -currentAngle; pivot.rotation.y = t * 2.5;
-        const pts = [];
-        for (let a = 0; a <= currentAngle; a += 0.05) pts.push(new THREE.Vector3(Math.sin(a) * 1.8, Math.cos(a) * 1.8, 0));
-        if (pts.length > 1) arcGeo.setFromPoints(pts);
-      });
+
+
+      dynamicAnimators.push(
+        (t) => {
+
+          p.sphere.rotation.y =
+            t * 5;
+
+          p.spinRing.rotation.y =
+            t * 5;
+
+
+          waveGroup.children.forEach(
+            (child, idx) => {
+
+              child.position.y =
+                Math.sin(
+                  t * 8 + idx * 0.3
+                ) * 0.4;
+
+            }
+          );
+
+
+          const currentAngle =
+            (
+              Math.sin(t * 1.5) * 0.5 +
+              0.5
+            ) *
+            (Math.PI / 2);
+
+
+          pivot.rotation.z =
+            -currentAngle;
+
+          pivot.rotation.y =
+            t * 2.5;
+
+
+          const pts = [];
+
+
+          for (
+            let a = 0;
+            a <= currentAngle;
+            a += 0.05
+          ) {
+
+            pts.push(
+              new THREE.Vector3(
+                Math.sin(a) * 1.8,
+                Math.cos(a) * 1.8,
+                0
+              )
+            );
+
+          }
+
+
+          if (pts.length > 1) {
+            arcGeo.setFromPoints(pts);
+          }
+
+        }
+      );
+
     }
+
+
+    /* =========================================================
+       STAGE 7
+       ========================================================= */
 
     function buildRelaxFid() {
-      const container = new THREE.Group();
-      container.add(new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -1.8, 0), 3.8, COLOR_BLUE, 0.3, 0.15));
-      const coil = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.04, 16, 32), new THREE.MeshStandardMaterial({ color: 0x222222 }));
-      coil.position.set(3.0, 0, 0); coil.rotation.y = Math.PI / 2; container.add(coil);
-      const p = createSpinningProton(COLOR_SAGE, 0.65); container.add(p.group);
-      const vectorPivot = new THREE.Group();
-      vectorPivot.add(new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), 1.8, 0xd9534f, 0.35, 0.18));
+
+      const container =
+        new THREE.Group();
+
+
+      container.add(
+        new THREE.ArrowHelper(
+          new THREE.Vector3(0, 1, 0),
+          new THREE.Vector3(0, -1.8, 0),
+          3.8,
+          COLOR_BLUE,
+          0.3,
+          0.15
+        )
+      );
+
+
+      const coil =
+        new THREE.Mesh(
+          new THREE.TorusGeometry(
+            0.75,
+            0.04,
+            16,
+            32
+          ),
+          new THREE.MeshStandardMaterial({
+            color: 0x222222
+          })
+        );
+
+
+      coil.position.set(
+        3.0,
+        0,
+        0
+      );
+
+      coil.rotation.y =
+        Math.PI / 2;
+
+      container.add(coil);
+
+
+      const p =
+        createSpinningProton(
+          COLOR_SAGE,
+          0.65
+        );
+
+
+      container.add(p.group);
+
+
+      const vectorPivot =
+        new THREE.Group();
+
+
+      vectorPivot.add(
+        new THREE.ArrowHelper(
+          new THREE.Vector3(0, 1, 0),
+          new THREE.Vector3(0, 0, 0),
+          1.8,
+          0xd9534f,
+          0.35,
+          0.18
+        )
+      );
+
+
       container.add(vectorPivot);
-      const arcGeo = new THREE.BufferGeometry();
-      container.add(new THREE.Line(arcGeo, new THREE.LineBasicMaterial({ color: COLOR_ROSE, linewidth: 2 })));
-      const fidWaveGeo = new THREE.BufferGeometry();
-      container.add(new THREE.Line(fidWaveGeo, new THREE.LineBasicMaterial({ color: COLOR_ROSE, linewidth: 2 })));
+
+
+      const arcGeo =
+        new THREE.BufferGeometry();
+
+
+      container.add(
+        new THREE.Line(
+          arcGeo,
+          new THREE.LineBasicMaterial({
+            color: COLOR_ROSE,
+            linewidth: 2
+          })
+        )
+      );
+
+
+      const fidWaveGeo =
+        new THREE.BufferGeometry();
+
+
+      container.add(
+        new THREE.Line(
+          fidWaveGeo,
+          new THREE.LineBasicMaterial({
+            color: COLOR_ROSE,
+            linewidth: 2
+          })
+        )
+      );
+
+
       root.add(container);
-      dynamicAnimators.push((t) => {
-        p.sphere.rotation.y = t * 5; p.spinRing.rotation.y = t * 5;
-        const currentAngle = (Math.cos(t * 1.5) * 0.5 + 0.5) * (Math.PI / 2);
-        vectorPivot.rotation.z = -currentAngle; vectorPivot.rotation.y = t * 2.5;
-        const pts = [];
-        for (let a = Math.PI / 2; a >= currentAngle; a -= 0.05) pts.push(new THREE.Vector3(Math.sin(a) * 1.8, Math.cos(a) * 1.8, 0));
-        if (pts.length > 1) arcGeo.setFromPoints(pts);
-        const wavePts = [];
-        const amplitude = Math.sin(currentAngle) * 0.5;
-        for (let i = 0; i <= 50; i++) {
-          const ratio = i / 50;
-          wavePts.push(new THREE.Vector3(0.5 + ratio * 2.4, Math.sin(t * 14 - ratio * 18) * amplitude * Math.exp(-ratio * 1.2), 0));
+
+
+      dynamicAnimators.push(
+        (t) => {
+
+          p.sphere.rotation.y =
+            t * 5;
+
+          p.spinRing.rotation.y =
+            t * 5;
+
+
+          const currentAngle =
+            (
+              Math.cos(t * 1.5) * 0.5 +
+              0.5
+            ) *
+            (Math.PI / 2);
+
+
+          vectorPivot.rotation.z =
+            -currentAngle;
+
+          vectorPivot.rotation.y =
+            t * 2.5;
+
+
+          const pts = [];
+
+
+          for (
+            let a = Math.PI / 2;
+            a >= currentAngle;
+            a -= 0.05
+          ) {
+
+            pts.push(
+              new THREE.Vector3(
+                Math.sin(a) * 1.8,
+                Math.cos(a) * 1.8,
+                0
+              )
+            );
+
+          }
+
+
+          if (pts.length > 1) {
+            arcGeo.setFromPoints(pts);
+          }
+
+
+          const wavePts = [];
+
+          const amplitude =
+            Math.sin(currentAngle) *
+            0.5;
+
+
+          for (
+            let i = 0;
+            i <= 50;
+            i++
+          ) {
+
+            const ratio =
+              i / 50;
+
+
+            wavePts.push(
+              new THREE.Vector3(
+                0.5 + ratio * 2.4,
+                Math.sin(
+                  t * 14 -
+                  ratio * 18
+                ) *
+                amplitude *
+                Math.exp(-ratio * 1.2),
+                0
+              )
+            );
+
+          }
+
+
+          fidWaveGeo.setFromPoints(
+            wavePts
+          );
+
+
+          if (
+            rfOscillator &&
+            rfOscillator.frequency
+          ) {
+
+            rfOscillator.frequency.setValueAtTime(
+              300 +
+              currentAngle * 100,
+              audioCtx.currentTime
+            );
+
+          }
+
         }
-        fidWaveGeo.setFromPoints(wavePts);
-        if (rfOscillator && rfOscillator.frequency) rfOscillator.frequency.setValueAtTime(300 + currentAngle * 100, audioCtx.currentTime);
-      });
+      );
+
     }
+
+
+    /* =========================================================
+       STAGE 8
+       ========================================================= */
 
     function buildSlice() {
-      const g = new THREE.Group();
 
-      targetCamPos.set(1.2, 0.8, 4.2);
-      targetCamLookAt.set(0.8, -0.2, 0);
+      const g =
+        new THREE.Group();
 
-      const table = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.08, 2.2), new THREE.MeshStandardMaterial({ color: 0xdddddd }));
-      table.position.y = -0.65; g.add(table);
 
-      const patient = createHumanModel();
-      patient.rotation.z = -Math.PI / 2; patient.position.set(0, -0.4, 0); patient.scale.set(0.75, 0.75, 0.75);
+      targetCamPos.set(
+        1.2,
+        0.8,
+        4.2
+      );
+
+      targetCamLookAt.set(
+        0.8,
+        -0.2,
+        0
+      );
+
+
+      const table =
+        new THREE.Mesh(
+          new THREE.BoxGeometry(
+            6.5,
+            0.08,
+            2.2
+          ),
+          new THREE.MeshStandardMaterial({
+            color: 0xdddddd
+          })
+        );
+
+
+      table.position.y =
+        -0.65;
+
+      g.add(table);
+
+
+      const patient =
+        createHumanModel();
+
+
+      patient.rotation.z =
+        -Math.PI / 2;
+
+      patient.position.set(
+        0,
+        -0.4,
+        0
+      );
+
+      patient.scale.set(
+        0.75,
+        0.75,
+        0.75
+      );
+
+
       g.add(patient);
 
-      const b0Mat = new THREE.MeshStandardMaterial({ color: 0x8e44ad, metalness: 0.3 });
-      [-2.2, -0.7, 0.7, 2.2].forEach(x => {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.16, 16, 32), b0Mat);
-        ring.rotation.y = Math.PI / 2; ring.position.x = x; g.add(ring);
-      });
-      const lblB0 = create3DLabel('B₀ Main Field Coils', '#8e44ad');
-      lblB0.position.set(-2.2, 2.2, 0); g.add(lblB0);
 
-      const gzMat = new THREE.MeshStandardMaterial({ color: 0xe91e63 });
-      [-2.8, 2.8].forEach(x => {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.06, 16, 32), gzMat);
-        ring.rotation.y = Math.PI / 2; ring.position.x = x; g.add(ring);
-      });
-      const lblGz = create3DLabel('G_z Gradient Coils', '#e91e63');
-      lblGz.position.set(2.8, 2.0, 0); g.add(lblGz);
-
-      const gradLinesGroup = new THREE.Group();
-      const numGradSlices = 14;
-      const gradSlices = [];
-      for (let i = 0; i < numGradSlices; i++) {
-        const ratio = i / (numGradSlices - 1);
-        const xPos = -1.8 + ratio * 3.6;
-        const sliceCol = new THREE.Color().setHSL(0.55 - ratio * 0.45, 0.85, 0.5);
-        const sliceMesh = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.48, 0.48, 0.04, 24),
-          new THREE.MeshBasicMaterial({ color: sliceCol, transparent: true, opacity: 0.3, wireframe: true })
-        );
-        sliceMesh.rotation.z = Math.PI / 2;
-        sliceMesh.position.x = xPos;
-        gradLinesGroup.add(sliceMesh);
-
-        const freqLabel = create3DLabel(`${(63.8 + ratio * 0.8).toFixed(2)} MHz`, '#111111', 'rgba(230,230,234,0.85)', 0.9, 0.22);
-        freqLabel.position.set(xPos, -0.95, 0.8);
-        gradLinesGroup.add(freqLabel);
-
-        gradSlices.push({ mesh: sliceMesh, label: freqLabel, ratio: ratio });
-      }
-      g.add(gradLinesGroup);
-
-      const targetSlice = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.52, 0.52, 0.08, 32),
-        new THREE.MeshStandardMaterial({ color: 0x00ffcc, emissive: 0x00bb88, transparent: true, opacity: 0.8 })
-      );
-      targetSlice.rotation.z = Math.PI / 2;
-      targetSlice.position.set(0.1, -0.4, 0);
-      g.add(targetSlice);
-
-      const lblTarget = create3DLabel('Selected Slice (f_RF = f_Larmor)', '#00bb88', 'rgba(230,230,234,0.95)', 2.0, 0.4);
-      lblTarget.position.set(0.1, 1.2, 0); g.add(lblTarget);
-
-      const gradArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(-2.2, -0.4, 1.1), 4.4, 0xe91e63, 0.3, 0.18);
-      g.add(gradArrow);
-      const lblZGrad = create3DLabel('Linear Z-Gradient (G_z)', '#e91e63');
-      lblZGrad.position.set(0, -0.7, 1.2); g.add(lblZGrad);
-
-      const rfWaveGeo = new THREE.BufferGeometry();
-      const rfWaveMat = new THREE.LineBasicMaterial({ color: 0x00ffcc, linewidth: 3 });
-      const rfWaveLine = new THREE.Line(rfWaveGeo, rfWaveMat);
-      g.add(rfWaveLine);
-
-      root.add(g);
-
-      dynamicAnimators.push((t) => {
-        const targetX = Math.sin(t * 1.2) * 1.1;
-        targetSlice.position.x = targetX;
-        lblTarget.position.x = targetX;
-
-        gradSlices.forEach(s => {
-          const dist = Math.abs(s.mesh.position.x - targetX);
-          if (dist < 0.25) {
-            s.mesh.material.opacity = 0.85;
-            s.mesh.scale.set(1.2, 1.0, 1.2);
-          } else {
-            s.mesh.material.opacity = 0.25;
-            s.mesh.scale.set(1.0, 1.0, 1.0);
-          }
+      const b0Mat =
+        new THREE.MeshStandardMaterial({
+          color: 0x8e44ad,
+          metalness: 0.3
         });
 
-        const wavePts = [];
-        for (let i = 0; i <= 40; i++) {
-          const ratio = i / 40;
-          const yVal = 1.8 - ratio * 2.2;
-          const xVal = targetX + Math.sin(t * 15 + ratio * 20) * 0.12 * Math.exp(-ratio * 0.5);
-          wavePts.push(new THREE.Vector3(xVal, yVal, 0));
-        }
-        rfWaveGeo.setFromPoints(wavePts);
 
-        if (rfOscillator && rfOscillator.frequency) {
-          rfOscillator.frequency.setValueAtTime(200 + (targetX + 1.5) * 120, audioCtx.currentTime);
+      [-2.2, -0.7, 0.7, 2.2]
+        .forEach(
+          x => {
+
+            const ring =
+              new THREE.Mesh(
+                new THREE.TorusGeometry(
+                  1.6,
+                  0.16,
+                  16,
+                  32
+                ),
+                b0Mat
+              );
+
+
+            ring.rotation.y =
+              Math.PI / 2;
+
+            ring.position.x =
+              x;
+
+            g.add(ring);
+
+          }
+        );
+
+
+      const lblB0 =
+        create3DLabel(
+          'B₀ Main Field Coils',
+          '#8e44ad'
+        );
+
+
+      lblB0.position.set(
+        -2.2,
+        2.2,
+        0
+      );
+
+
+      g.add(lblB0);
+
+
+      const gzMat =
+        new THREE.MeshStandardMaterial({
+          color: 0xe91e63
+        });
+
+
+      [-2.8, 2.8]
+        .forEach(
+          x => {
+
+            const ring =
+              new THREE.Mesh(
+                new THREE.TorusGeometry(
+                  1.2,
+                  0.06,
+                  16,
+                  32
+                ),
+                gzMat
+              );
+
+
+            ring.rotation.y =
+              Math.PI / 2;
+
+            ring.position.x =
+              x;
+
+            g.add(ring);
+
+          }
+        );
+
+
+      const lblGz =
+        create3DLabel(
+          'G_z Gradient Coils',
+          '#e91e63'
+        );
+
+
+      lblGz.position.set(
+        2.8,
+        2.0,
+        0
+      );
+
+
+      g.add(lblGz);
+
+
+      const gradLinesGroup =
+        new THREE.Group();
+
+      const numGradSlices = 14;
+
+      const gradSlices = [];
+
+
+      for (
+        let i = 0;
+        i < numGradSlices;
+        i++
+      ) {
+
+        const ratio =
+          i /
+          (numGradSlices - 1);
+
+
+        const xPos =
+          -1.8 +
+          ratio * 3.6;
+
+
+        const sliceCol =
+          new THREE.Color()
+            .setHSL(
+              0.55 -
+              ratio * 0.45,
+              0.85,
+              0.5
+            );
+
+
+        const sliceMesh =
+          new THREE.Mesh(
+            new THREE.CylinderGeometry(
+              0.48,
+              0.48,
+              0.04,
+              24
+            ),
+            new THREE.MeshBasicMaterial({
+              color: sliceCol,
+              transparent: true,
+              opacity: 0.3,
+              wireframe: true
+            })
+          );
+
+
+        sliceMesh.rotation.z =
+          Math.PI / 2;
+
+        sliceMesh.position.x =
+          xPos;
+
+
+        gradLinesGroup.add(
+          sliceMesh
+        );
+
+
+        const freqLabel =
+          create3DLabel(
+            `${(
+              63.8 +
+              ratio * 0.8
+            ).toFixed(2)} MHz`,
+            '#111111',
+            'rgba(230,230,234,0.85)',
+            0.9,
+            0.22
+          );
+
+
+        freqLabel.position.set(
+          xPos,
+          -0.95,
+          0.8
+        );
+
+
+        gradLinesGroup.add(
+          freqLabel
+        );
+
+
+        gradSlices.push({
+          mesh: sliceMesh,
+          label: freqLabel,
+          ratio: ratio
+        });
+
+      }
+
+
+      g.add(gradLinesGroup);
+
+
+      const targetSlice =
+        new THREE.Mesh(
+          new THREE.CylinderGeometry(
+            0.52,
+            0.52,
+            0.08,
+            32
+          ),
+          new THREE.MeshStandardMaterial({
+            color: 0x00ffcc,
+            emissive: 0x00bb88,
+            transparent: true,
+            opacity: 0.8
+          })
+        );
+
+
+      targetSlice.rotation.z =
+        Math.PI / 2;
+
+
+      targetSlice.position.set(
+        0.1,
+        -0.4,
+        0
+      );
+
+
+      g.add(targetSlice);
+
+
+      const lblTarget =
+        create3DLabel(
+          'Selected Slice (f_RF = f_Larmor)',
+          '#00bb88',
+          'rgba(230,230,234,0.95)',
+          2.0,
+          0.4
+        );
+
+
+      lblTarget.position.set(
+        0.1,
+        1.2,
+        0
+      );
+
+
+      g.add(lblTarget);
+
+
+      const gradArrow =
+        new THREE.ArrowHelper(
+          new THREE.Vector3(1, 0, 0),
+          new THREE.Vector3(-2.2, -0.4, 1.1),
+          4.4,
+          0xe91e63,
+          0.3,
+          0.18
+        );
+
+
+      g.add(gradArrow);
+
+
+      const lblZGrad =
+        create3DLabel(
+          'Linear Z-Gradient (G_z)',
+          '#e91e63'
+        );
+
+
+      lblZGrad.position.set(
+        0,
+        -0.7,
+        1.2
+      );
+
+
+      g.add(lblZGrad);
+
+
+      const rfWaveGeo =
+        new THREE.BufferGeometry();
+
+
+      const rfWaveMat =
+        new THREE.LineBasicMaterial({
+          color: 0x00ffcc,
+          linewidth: 3
+        });
+
+
+      const rfWaveLine =
+        new THREE.Line(
+          rfWaveGeo,
+          rfWaveMat
+        );
+
+
+      g.add(rfWaveLine);
+
+
+      root.add(g);
+
+
+      dynamicAnimators.push(
+        (t) => {
+
+          const targetX =
+            Math.sin(t * 1.2) *
+            1.1;
+
+
+          targetSlice.position.x =
+            targetX;
+
+          lblTarget.position.x =
+            targetX;
+
+
+          gradSlices.forEach(
+            s => {
+
+              const dist =
+                Math.abs(
+                  s.mesh.position.x -
+                  targetX
+                );
+
+
+              if (dist < 0.25) {
+
+                s.mesh.material.opacity =
+                  0.85;
+
+                s.mesh.scale.set(
+                  1.2,
+                  1.0,
+                  1.2
+                );
+
+              } else {
+
+                s.mesh.material.opacity =
+                  0.25;
+
+                s.mesh.scale.set(
+                  1.0,
+                  1.0,
+                  1.0
+                );
+
+              }
+
+            }
+          );
+
+
+          const wavePts = [];
+
+
+          for (
+            let i = 0;
+            i <= 40;
+            i++
+          ) {
+
+            const ratio =
+              i / 40;
+
+            const yVal =
+              1.8 -
+              ratio * 2.2;
+
+            const xVal =
+              targetX +
+              Math.sin(
+                t * 15 +
+                ratio * 20
+              ) *
+              0.12 *
+              Math.exp(
+                -ratio * 0.5
+              );
+
+
+            wavePts.push(
+              new THREE.Vector3(
+                xVal,
+                yVal,
+                0
+              )
+            );
+
+          }
+
+
+          rfWaveGeo.setFromPoints(
+            wavePts
+          );
+
+
+          if (
+            rfOscillator &&
+            rfOscillator.frequency
+          ) {
+
+            rfOscillator.frequency.setValueAtTime(
+              200 +
+              (targetX + 1.5) * 120,
+              audioCtx.currentTime
+            );
+
+          }
+
         }
-      });
+      );
+
     }
+
+
+    /* =========================================================
+       STAGE 9
+       ========================================================= */
 
     function buildEncode() {
-      const g = new THREE.Group();
 
-      const brainMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3.6), new THREE.MeshBasicMaterial({ map: createBrainCanvasTexture(), side: THREE.DoubleSide }));
+      const g =
+        new THREE.Group();
+
+
+      const brainMesh =
+        new THREE.Mesh(
+          new THREE.PlaneGeometry(
+            3.6,
+            3.6
+          ),
+          new THREE.MeshBasicMaterial({
+            map:
+              createBrainCanvasTexture(),
+            side:
+              THREE.DoubleSide
+          })
+        );
+
+
       g.add(brainMesh);
 
-      g.add(new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(-1.8, -1.8, 0), 4.2, 0xe74c3c, 0.3, 0.15));
-      const lblX = create3DLabel('G_x: Frequency Encoding', '#c0392b');
-      lblX.position.set(2.0, -2.1, 0); g.add(lblX);
 
-      g.add(new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1.8, -1.8, 0), 4.2, 0x2ecc71, 0.3, 0.15));
-      const lblY = create3DLabel('G_y: Phase Encoding', '#27ae60');
-      lblY.position.set(-1.8, 2.6, 0); g.add(lblY);
+      g.add(
+        new THREE.ArrowHelper(
+          new THREE.Vector3(1, 0, 0),
+          new THREE.Vector3(-1.8, -1.8, 0),
+          4.2,
+          0xe74c3c,
+          0.3,
+          0.15
+        )
+      );
 
-      g.add(new THREE.ArrowHelper(new THREE.Vector3(-0.6, -0.4, 1).normalize(), new THREE.Vector3(-1.8, -1.8, 0), 3.5, 0x3498db, 0.3, 0.15));
-      const lblZ = create3DLabel('G_z: Slice Selection', '#2980b9');
-      lblZ.position.set(-3.0, -2.1, 1.2); g.add(lblZ);
 
-      const greenMat = new THREE.LineBasicMaterial({ color: 0x2ecc71, transparent: true, opacity: 0.6 });
-      for (let y = -1.4; y <= 1.4; y += 0.35) {
-        g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.8, y, 0.02), new THREE.Vector3(1.8, y, 0.02)]), greenMat));
+      const lblX =
+        create3DLabel(
+          'G_x: Frequency Encoding',
+          '#c0392b'
+        );
+
+
+      lblX.position.set(
+        2.0,
+        -2.1,
+        0
+      );
+
+
+      g.add(lblX);
+
+
+      g.add(
+        new THREE.ArrowHelper(
+          new THREE.Vector3(0, 1, 0),
+          new THREE.Vector3(-1.8, -1.8, 0),
+          4.2,
+          0x2ecc71,
+          0.3,
+          0.15
+        )
+      );
+
+
+      const lblY =
+        create3DLabel(
+          'G_y: Phase Encoding',
+          '#27ae60'
+        );
+
+
+      lblY.position.set(
+        -1.8,
+        2.6,
+        0
+      );
+
+
+      g.add(lblY);
+
+
+      g.add(
+        new THREE.ArrowHelper(
+          new THREE.Vector3(
+            -0.6,
+            -0.4,
+            1
+          ).normalize(),
+          new THREE.Vector3(
+            -1.8,
+            -1.8,
+            0
+          ),
+          3.5,
+          0x3498db,
+          0.3,
+          0.15
+        )
+      );
+
+
+      const lblZ =
+        create3DLabel(
+          'G_z: Slice Selection',
+          '#2980b9'
+        );
+
+
+      lblZ.position.set(
+        -3.0,
+        -2.1,
+        1.2
+      );
+
+
+      g.add(lblZ);
+
+
+      const greenMat =
+        new THREE.LineBasicMaterial({
+          color: 0x2ecc71,
+          transparent: true,
+          opacity: 0.6
+        });
+
+
+      for (
+        let y = -1.4;
+        y <= 1.4;
+        y += 0.35
+      ) {
+
+        g.add(
+          new THREE.Line(
+            new THREE.BufferGeometry()
+              .setFromPoints([
+                new THREE.Vector3(
+                  -1.8,
+                  y,
+                  0.02
+                ),
+                new THREE.Vector3(
+                  1.8,
+                  y,
+                  0.02
+                )
+              ]),
+            greenMat
+          )
+        );
+
       }
 
-      const redMat = new THREE.LineBasicMaterial({ color: 0xe74c3c, transparent: true, opacity: 0.6 });
-      for (let x = -1.4; x <= 1.4; x += 0.35) {
-        g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, -1.8, 0.02), new THREE.Vector3(x, 1.8, 0.02)]), redMat));
+
+      const redMat =
+        new THREE.LineBasicMaterial({
+          color: 0xe74c3c,
+          transparent: true,
+          opacity: 0.6
+        });
+
+
+      for (
+        let x = -1.4;
+        x <= 1.4;
+        x += 0.35
+      ) {
+
+        g.add(
+          new THREE.Line(
+            new THREE.BufferGeometry()
+              .setFromPoints([
+                new THREE.Vector3(
+                  x,
+                  -1.8,
+                  0.02
+                ),
+                new THREE.Vector3(
+                  x,
+                  1.8,
+                  0.02
+                )
+              ]),
+            redMat
+          )
+        );
+
       }
+
 
       root.add(g);
-      dynamicAnimators.push((t) => { g.rotation.y = Math.sin(t * 0.4) * 0.08; });
+
+
+      dynamicAnimators.push(
+        (t) => {
+
+          g.rotation.y =
+            Math.sin(t * 0.4) *
+            0.08;
+
+        }
+      );
+
     }
 
+
+    /* =========================================================
+       STAGE 10
+       ========================================================= */
+
     function buildKspace() {
-      const g = new THREE.Group();
 
-      const kCanvas = document.createElement('canvas');
-      kCanvas.width = 128; kCanvas.height = 128;
-      const kCtx = kCanvas.getContext('2d');
-      const kTex = new THREE.CanvasTexture(kCanvas);
-      const kPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 2.8), new THREE.MeshBasicMaterial({ map: kTex }));
-      kPlane.position.x = -1.8; g.add(kPlane);
+      const g =
+        new THREE.Group();
 
-      const lblK = create3DLabel('K-Space Matrix', '#111111');
-      lblK.position.set(-1.8, 1.8, 0); g.add(lblK);
 
-      const imgCanvas = document.createElement('canvas');
-      imgCanvas.width = 128; imgCanvas.height = 128;
-      const imgCtx = imgCanvas.getContext('2d');
-      const imgTex = new THREE.CanvasTexture(imgCanvas);
-      const imgPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 2.8), new THREE.MeshBasicMaterial({ map: imgTex }));
-      imgPlane.position.x = 1.8; g.add(imgPlane);
+      const kCanvas =
+        document.createElement(
+          'canvas'
+        );
 
-      const lblImg = create3DLabel('Reconstructed Image', '#111111');
-      lblImg.position.set(1.8, 1.8, 0); g.add(lblImg);
+      kCanvas.width = 128;
+      kCanvas.height = 128;
 
-      const refCanvas = document.createElement('canvas');
-      refCanvas.width = 128; refCanvas.height = 128;
-      const refCtx = refCanvas.getContext('2d');
-      refCtx.drawImage(createBrainCanvasTexture().image, 0, 0, 128, 128);
-      const refData = refCtx.getImageData(0, 0, 128, 128);
 
-      const pegIndicator = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.6, 3), new THREE.MeshBasicMaterial({ color: 0xeb984e }));
-      pegIndicator.rotation.z = -Math.PI / 2; pegIndicator.position.x = 0; g.add(pegIndicator);
+      const kCtx =
+        kCanvas.getContext('2d');
+
+
+      const kTex =
+        new THREE.CanvasTexture(
+          kCanvas
+        );
+
+
+      const kPlane =
+        new THREE.Mesh(
+          new THREE.PlaneGeometry(
+            2.8,
+            2.8
+          ),
+          new THREE.MeshBasicMaterial({
+            map: kTex
+          })
+        );
+
+
+      kPlane.position.x =
+        -1.8;
+
+
+      g.add(kPlane);
+
+
+      const lblK =
+        create3DLabel(
+          'K-Space Matrix',
+          '#111111'
+        );
+
+
+      lblK.position.set(
+        -1.8,
+        1.8,
+        0
+      );
+
+
+      g.add(lblK);
+
+
+      const imgCanvas =
+        document.createElement(
+          'canvas'
+        );
+
+      imgCanvas.width = 128;
+      imgCanvas.height = 128;
+
+
+      const imgCtx =
+        imgCanvas.getContext('2d');
+
+
+      const imgTex =
+        new THREE.CanvasTexture(
+          imgCanvas
+        );
+
+
+      const imgPlane =
+        new THREE.Mesh(
+          new THREE.PlaneGeometry(
+            2.8,
+            2.8
+          ),
+          new THREE.MeshBasicMaterial({
+            map: imgTex
+          })
+        );
+
+
+      imgPlane.position.x =
+        1.8;
+
+
+      g.add(imgPlane);
+
+
+      const lblImg =
+        create3DLabel(
+          'Reconstructed Image',
+          '#111111'
+        );
+
+
+      lblImg.position.set(
+        1.8,
+        1.8,
+        0
+      );
+
+
+      g.add(lblImg);
+
+
+      const refCanvas =
+        document.createElement(
+          'canvas'
+        );
+
+      refCanvas.width = 128;
+      refCanvas.height = 128;
+
+
+      const refCtx =
+        refCanvas.getContext('2d');
+
+
+      refCtx.drawImage(
+        createBrainCanvasTexture().image,
+        0,
+        0,
+        128,
+        128
+      );
+
+
+      const refData =
+        refCtx.getImageData(
+          0,
+          0,
+          128,
+          128
+        );
+
+
+      const pegIndicator =
+        new THREE.Mesh(
+          new THREE.ConeGeometry(
+            0.15,
+            0.6,
+            3
+          ),
+          new THREE.MeshBasicMaterial({
+            color: 0xeb984e
+          })
+        );
+
+
+      pegIndicator.rotation.z =
+        -Math.PI / 2;
+
+      pegIndicator.position.x =
+        0;
+
+
+      g.add(pegIndicator);
+
 
       root.add(g);
+
 
       let lineCount = 0;
       let pauseTimer = 0;
 
+
       function resetCanvases() {
-        kCtx.fillStyle = '#050505'; kCtx.fillRect(0, 0, 128, 128);
-        imgCtx.fillStyle = '#050505'; imgCtx.fillRect(0, 0, 128, 128);
-        kTex.needsUpdate = true; imgTex.needsUpdate = true;
-      }
-      resetCanvases();
 
-      dynamicAnimators.push((t) => {
-        if (lineCount >= 128) {
-          pauseTimer++;
-          if (pauseTimer > 40) {
-            lineCount = 0; pauseTimer = 0;
-            resetCanvases();
-          }
-          return;
-        }
+        kCtx.fillStyle =
+          '#050505';
 
-        lineCount += 2;
-        const distFromCenter = Math.abs(lineCount - 64);
-        const intensity = Math.max(30, 255 - distFromCenter * 3.5);
-        
-        kCtx.fillStyle = `rgb(${intensity},${intensity},${intensity})`;
-        kCtx.fillRect(0, lineCount, 128, 2);
+        kCtx.fillRect(
+          0,
+          0,
+          128,
+          128
+        );
+
+
+        imgCtx.fillStyle =
+          '#050505';
+
+        imgCtx.fillRect(
+          0,
+          0,
+          128,
+          128
+        );
+
+
         kTex.needsUpdate = true;
-
-        const imgData = imgCtx.getImageData(0, 0, 128, 128);
-        for (let y = 0; y <= lineCount; y++) {
-          for (let x = 0; x < 128; x++) {
-            const idx = (y * 128 + x) * 4;
-            imgData.data[idx] = refData.data[idx];
-            imgData.data[idx+1] = refData.data[idx+1];
-            imgData.data[idx+2] = refData.data[idx+2];
-            imgData.data[idx+3] = 255;
-          }
-        }
-        imgCtx.putImageData(imgData, 0, 0);
         imgTex.needsUpdate = true;
 
-        pegIndicator.position.y = 1.4 - (lineCount / 128) * 2.8;
-      });
+      }
+
+
+      resetCanvases();
+
+
+      dynamicAnimators.push(
+        (t) => {
+
+          if (lineCount >= 128) {
+
+            pauseTimer++;
+
+            if (pauseTimer > 40) {
+
+              lineCount = 0;
+              pauseTimer = 0;
+
+              resetCanvases();
+
+            }
+
+            return;
+          }
+
+
+          lineCount += 2;
+
+
+          const distFromCenter =
+            Math.abs(
+              lineCount - 64
+            );
+
+
+          const intensity =
+            Math.max(
+              30,
+              255 -
+              distFromCenter * 3.5
+            );
+
+
+          kCtx.fillStyle =
+            `rgb(${intensity},${intensity},${intensity})`;
+
+
+          kCtx.fillRect(
+            0,
+            lineCount,
+            128,
+            2
+          );
+
+
+          kTex.needsUpdate = true;
+
+
+          const imgData =
+            imgCtx.getImageData(
+              0,
+              0,
+              128,
+              128
+            );
+
+
+          for (
+            let y = 0;
+            y <= lineCount;
+            y++
+          ) {
+
+            for (
+              let x = 0;
+              x < 128;
+              x++
+            ) {
+
+              const idx =
+                (y * 128 + x) * 4;
+
+
+              imgData.data[idx] =
+                refData.data[idx];
+
+              imgData.data[idx + 1] =
+                refData.data[idx + 1];
+
+              imgData.data[idx + 2] =
+                refData.data[idx + 2];
+
+              imgData.data[idx + 3] =
+                255;
+
+            }
+
+          }
+
+
+          imgCtx.putImageData(
+            imgData,
+            0,
+            0
+          );
+
+
+          imgTex.needsUpdate = true;
+
+
+          pegIndicator.position.y =
+            1.4 -
+            (lineCount / 128) *
+            2.8;
+
+        }
+      );
+
     }
 
+
+    /* =========================================================
+       STAGE 11
+       ========================================================= */
+
     function buildImage() {
-      const g = new THREE.Group();
 
-      const kCanvas = document.createElement('canvas');
-      kCanvas.width = 128; kCanvas.height = 128;
-      const kCtx = kCanvas.getContext('2d');
-      const kTex = new THREE.CanvasTexture(kCanvas);
-      const kspacePlane = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: kTex }));
-      kspacePlane.position.set(-2.2, 0, 0); g.add(kspacePlane);
+      const g =
+        new THREE.Group();
 
-      const lblRawK = create3DLabel('image of raw data K-Space', '#111111', 'rgba(230,230,234,0.9)', 1.8, 0.35);
-      lblRawK.position.set(-2.2, 1.65, 0); g.add(lblRawK);
 
-      const lblPhase = create3DLabel('phase-encoding steps', '#111111', 'rgba(230,230,234,0.85)', 1.6, 0.3);
-      lblPhase.position.set(-3.8, 0, 0); g.add(lblPhase);
+      const kCanvas =
+        document.createElement(
+          'canvas'
+        );
 
-      const lblFreqStep = create3DLabel('frequency-encoding steps', '#111111', 'rgba(230,230,234,0.85)', 1.8, 0.3);
-      lblFreqStep.position.set(-2.2, -1.65, 0); g.add(lblFreqStep);
+      kCanvas.width = 128;
+      kCanvas.height = 128;
 
-      const activeLineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-3.5, 0, 0.02), new THREE.Vector3(-0.9, 0, 0.02)]);
-      const activeLine = new THREE.Line(activeLineGeo, new THREE.LineBasicMaterial({ color: 0x3498db, linewidth: 3 }));
+
+      const kCtx =
+        kCanvas.getContext('2d');
+
+
+      const kTex =
+        new THREE.CanvasTexture(
+          kCanvas
+        );
+
+
+      const kspacePlane =
+        new THREE.Mesh(
+          new THREE.PlaneGeometry(
+            2.6,
+            2.6
+          ),
+          new THREE.MeshBasicMaterial({
+            map: kTex
+          })
+        );
+
+
+      kspacePlane.position.set(
+        -2.2,
+        0,
+        0
+      );
+
+
+      g.add(kspacePlane);
+
+
+      const lblRawK =
+        create3DLabel(
+          'image of raw data K-Space',
+          '#111111',
+          'rgba(230,230,234,0.9)',
+          1.8,
+          0.35
+        );
+
+
+      lblRawK.position.set(
+        -2.2,
+        1.65,
+        0
+      );
+
+
+      g.add(lblRawK);
+
+
+      const lblPhase =
+        create3DLabel(
+          'phase-encoding steps',
+          '#111111',
+          'rgba(230,230,234,0.85)',
+          1.6,
+          0.3
+        );
+
+
+      lblPhase.position.set(
+        -3.8,
+        0,
+        0
+      );
+
+
+      g.add(lblPhase);
+
+
+      const lblFreqStep =
+        create3DLabel(
+          'frequency-encoding steps',
+          '#111111',
+          'rgba(230,230,234,0.85)',
+          1.8,
+          0.3
+        );
+
+
+      lblFreqStep.position.set(
+        -2.2,
+        -1.65,
+        0
+      );
+
+
+      g.add(lblFreqStep);
+
+
+      const activeLineGeo =
+        new THREE.BufferGeometry()
+          .setFromPoints([
+            new THREE.Vector3(
+              -3.5,
+              0,
+              0.02
+            ),
+            new THREE.Vector3(
+              -0.9,
+              0,
+              0.02
+            )
+          ]);
+
+
+      const activeLine =
+        new THREE.Line(
+          activeLineGeo,
+          new THREE.LineBasicMaterial({
+            color: 0x3498db,
+            linewidth: 3
+          })
+        );
+
+
       g.add(activeLine);
 
-      const blueArrowGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.0, 0, 0.02), new THREE.Vector3(-0.1, 1.0, 0.02)]);
-      const blueArrow = new THREE.Line(blueArrowGeo, new THREE.LineBasicMaterial({ color: 0x3498db, linewidth: 2 }));
+
+      const blueArrowGeo =
+        new THREE.BufferGeometry()
+          .setFromPoints([
+            new THREE.Vector3(
+              -1.0,
+              0,
+              0.02
+            ),
+            new THREE.Vector3(
+              -0.1,
+              1.0,
+              0.02
+            )
+          ]);
+
+
+      const blueArrow =
+        new THREE.Line(
+          blueArrowGeo,
+          new THREE.LineBasicMaterial({
+            color: 0x3498db,
+            linewidth: 2
+          })
+        );
+
+
       g.add(blueArrow);
 
-      const lblMrSignal = create3DLabel('frequency encoding MR signal', '#111111', 'rgba(230,230,234,0.9)', 1.9, 0.35);
-      lblMrSignal.position.set(0.6, 2.0, 0); g.add(lblMrSignal);
 
-      const rawSignalGeo = new THREE.BufferGeometry();
-      const rawSignalMat = new THREE.LineBasicMaterial({ color: 0x111111, linewidth: 2 });
-      const rawSignalLine = new THREE.Line(rawSignalGeo, rawSignalMat);
+      const lblMrSignal =
+        create3DLabel(
+          'frequency encoding MR signal',
+          '#111111',
+          'rgba(230,230,234,0.9)',
+          1.9,
+          0.35
+        );
+
+
+      lblMrSignal.position.set(
+        0.6,
+        2.0,
+        0
+      );
+
+
+      g.add(lblMrSignal);
+
+
+      const rawSignalGeo =
+        new THREE.BufferGeometry();
+
+
+      const rawSignalMat =
+        new THREE.LineBasicMaterial({
+          color: 0x111111,
+          linewidth: 2
+        });
+
+
+      const rawSignalLine =
+        new THREE.Line(
+          rawSignalGeo,
+          rawSignalMat
+        );
+
+
       g.add(rawSignalLine);
 
-      const waveColors = [0xf1c40f, 0x3498db, 0x2ecc71, 0x5dade2, 0x8e44ad, 0xc0392b];
-      const waveLines = waveColors.map(col => {
-        const geo = new THREE.BufferGeometry();
-        const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: col, linewidth: 2 }));
-        g.add(line);
-        return { geo, col };
-      });
 
-      const fftArrowGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.8, -0.4, 0), new THREE.Vector3(0.6, -0.9, 0)]);
-      g.add(new THREE.Line(fftArrowGeo, new THREE.LineBasicMaterial({ color: 0x111111, linewidth: 3 })));
+      const waveColors = [
+        0xf1c40f,
+        0x3498db,
+        0x2ecc71,
+        0x5dade2,
+        0x8e44ad,
+        0xc0392b
+      ];
 
-      const lblFFT = create3DLabel('Fourier transform', '#111111', 'rgba(230,230,234,0.95)', 1.6, 0.35);
-      lblFFT.position.set(-0.1, -0.5, 0); g.add(lblFFT);
 
-      const imgCanvas = document.createElement('canvas');
-      imgCanvas.width = 128; imgCanvas.height = 128;
-      const imgCtx = imgCanvas.getContext('2d');
-      const imgTex = new THREE.CanvasTexture(imgCanvas);
-      const mrImagePlane = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({ map: imgTex }));
-      mrImagePlane.position.set(2.0, -1.0, 0); g.add(mrImagePlane);
+      const waveLines =
+        waveColors.map(
+          col => {
 
-      const lblMRImage = create3DLabel('MR image', '#111111', 'rgba(230,230,234,0.9)', 1.4, 0.35);
-      lblMRImage.position.set(2.0, -2.4, 0); g.add(lblMRImage);
+            const geo =
+              new THREE.BufferGeometry();
 
-      const refCanvas = document.createElement('canvas');
-      refCanvas.width = 128; refCanvas.height = 128;
-      const refCtx = refCanvas.getContext('2d');
-      refCtx.drawImage(createBrainCanvasTexture().image, 0, 0, 128, 128);
-      const refData = refCtx.getImageData(0, 0, 128, 128);
+
+            const line =
+              new THREE.Line(
+                geo,
+                new THREE.LineBasicMaterial({
+                  color: col,
+                  linewidth: 2
+                })
+              );
+
+
+            g.add(line);
+
+
+            return {
+              geo,
+              col
+            };
+
+          }
+        );
+
+
+      const fftArrowGeo =
+        new THREE.BufferGeometry()
+          .setFromPoints([
+            new THREE.Vector3(
+              -0.8,
+              -0.4,
+              0
+            ),
+            new THREE.Vector3(
+              0.6,
+              -0.9,
+              0
+            )
+          ]);
+
+
+      g.add(
+        new THREE.Line(
+          fftArrowGeo,
+          new THREE.LineBasicMaterial({
+            color: 0x111111,
+            linewidth: 3
+          })
+        )
+      );
+
+
+      const lblFFT =
+        create3DLabel(
+          'Fourier transform',
+          '#111111',
+          'rgba(230,230,234,0.95)',
+          1.6,
+          0.35
+        );
+
+
+      lblFFT.position.set(
+        -0.1,
+        -0.5,
+        0
+      );
+
+
+      g.add(lblFFT);
+
+
+      const imgCanvas =
+        document.createElement(
+          'canvas'
+        );
+
+      imgCanvas.width = 128;
+      imgCanvas.height = 128;
+
+
+      const imgCtx =
+        imgCanvas.getContext('2d');
+
+
+      const imgTex =
+        new THREE.CanvasTexture(
+          imgCanvas
+        );
+
+
+      const mrImagePlane =
+        new THREE.Mesh(
+          new THREE.PlaneGeometry(
+            2.4,
+            2.4
+          ),
+          new THREE.MeshBasicMaterial({
+            map: imgTex
+          })
+        );
+
+
+      mrImagePlane.position.set(
+        2.0,
+        -1.0,
+        0
+      );
+
+
+      g.add(mrImagePlane);
+
+
+      const lblMRImage =
+        create3DLabel(
+          'MR image',
+          '#111111',
+          'rgba(230,230,234,0.9)',
+          1.4,
+          0.35
+        );
+
+
+      lblMRImage.position.set(
+        2.0,
+        -2.4,
+        0
+      );
+
+
+      g.add(lblMRImage);
+
+
+      const refCanvas =
+        document.createElement(
+          'canvas'
+        );
+
+      refCanvas.width = 128;
+      refCanvas.height = 128;
+
+
+      const refCtx =
+        refCanvas.getContext('2d');
+
+
+      refCtx.drawImage(
+        createBrainCanvasTexture().image,
+        0,
+        0,
+        128,
+        128
+      );
+
+
+      const refData =
+        refCtx.getImageData(
+          0,
+          0,
+          128,
+          128
+        );
+
 
       root.add(g);
+
 
       let step = 0;
       let pauseTimer = 0;
 
+
       function resetImageStage() {
-        kCtx.fillStyle = '#050505'; kCtx.fillRect(0, 0, 128, 128);
-        imgCtx.fillStyle = '#050505'; imgCtx.fillRect(0, 0, 128, 128);
-        kTex.needsUpdate = true; imgTex.needsUpdate = true;
+
+        kCtx.fillStyle =
+          '#050505';
+
+        kCtx.fillRect(
+          0,
+          0,
+          128,
+          128
+        );
+
+
+        imgCtx.fillStyle =
+          '#050505';
+
+        imgCtx.fillRect(
+          0,
+          0,
+          128,
+          128
+        );
+
+
+        kTex.needsUpdate = true;
+        imgTex.needsUpdate = true;
+
       }
+
+
       resetImageStage();
 
-      dynamicAnimators.push((t) => {
-        if (step >= 128) {
-          pauseTimer++;
-          if (pauseTimer > 40) {
-            step = 0; pauseTimer = 0;
-            resetImageStage();
+
+      dynamicAnimators.push(
+        (t) => {
+
+          if (step >= 128) {
+
+            pauseTimer++;
+
+            if (pauseTimer > 40) {
+
+              step = 0;
+              pauseTimer = 0;
+
+              resetImageStage();
+
+            }
+
+            return;
+
           }
-          return;
-        }
 
-        step += 2;
-        const currentYPos = 1.3 - (step / 128) * 2.6;
-        activeLine.position.y = currentYPos;
-        blueArrowGeo.setFromPoints([new THREE.Vector3(-0.9, currentYPos, 0.02), new THREE.Vector3(-0.1, 1.0, 0.02)]);
 
-        const intensity = Math.max(40, 255 - Math.abs(step - 64) * 3.5);
-        kCtx.fillStyle = `rgb(${intensity},${intensity},${intensity})`;
-        kCtx.fillRect(0, step, 128, 2);
-        kTex.needsUpdate = true;
+          step += 2;
 
-        const rawPts = [];
-        for (let x = -0.5; x <= 0.5; x += 0.02) {
-          const env = Math.exp(-x * x * 10);
-          const val = Math.sin(t * 12 + x * 25) * 0.25 * env;
-          rawPts.push(new THREE.Vector3(-0.1 + x, 1.0 + val, 0));
-        }
-        rawSignalGeo.setFromPoints(rawPts);
 
-        waveLines.forEach((w, idx) => {
-          const wavePts = [];
-          const yOff = 1.6 - idx * 0.22;
-          for (let x = 0.8; x <= 2.2; x += 0.04) {
-            wavePts.push(new THREE.Vector3(x, yOff + Math.sin(t * (6 + idx * 3) + x * 8) * 0.06, 0));
+          const currentYPos =
+            1.3 -
+            (step / 128) *
+            2.6;
+
+
+          activeLine.position.y =
+            currentYPos;
+
+
+          blueArrowGeo.setFromPoints([
+            new THREE.Vector3(
+              -0.9,
+              currentYPos,
+              0.02
+            ),
+            new THREE.Vector3(
+              -0.1,
+              1.0,
+              0.02
+            )
+          ]);
+
+
+          const intensity =
+            Math.max(
+              40,
+              255 -
+              Math.abs(
+                step - 64
+              ) * 3.5
+            );
+
+
+          kCtx.fillStyle =
+            `rgb(${intensity},${intensity},${intensity})`;
+
+
+          kCtx.fillRect(
+            0,
+            step,
+            128,
+            2
+          );
+
+
+          kTex.needsUpdate = true;
+
+
+          const rawPts = [];
+
+
+          for (
+            let x = -0.5;
+            x <= 0.5;
+            x += 0.02
+          ) {
+
+            const env =
+              Math.exp(
+                -x * x * 10
+              );
+
+
+            const val =
+              Math.sin(
+                t * 12 +
+                x * 25
+              ) *
+              0.25 *
+              env;
+
+
+            rawPts.push(
+              new THREE.Vector3(
+                -0.1 + x,
+                1.0 + val,
+                0
+              )
+            );
+
           }
-          w.geo.setFromPoints(wavePts);
-        });
 
-        const imgData = imgCtx.getImageData(0, 0, 128, 128);
-        for (let y = 0; y <= step; y++) {
-          for (let x = 0; x < 128; x++) {
-            const idx = (y * 128 + x) * 4;
-            imgData.data[idx] = refData.data[idx];
-            imgData.data[idx+1] = refData.data[idx+1];
-            imgData.data[idx+2] = refData.data[idx+2];
-            imgData.data[idx+3] = 255;
+
+          rawSignalGeo.setFromPoints(
+            rawPts
+          );
+
+
+          waveLines.forEach(
+            (w, idx) => {
+
+              const wavePts = [];
+
+              const yOff =
+                1.6 -
+                idx * 0.22;
+
+
+              for (
+                let x = 0.8;
+                x <= 2.2;
+                x += 0.04
+              ) {
+
+                wavePts.push(
+                  new THREE.Vector3(
+                    x,
+                    yOff +
+                    Math.sin(
+                      t *
+                      (6 + idx * 3) +
+                      x * 8
+                    ) *
+                    0.06,
+                    0
+                  )
+                );
+
+              }
+
+
+              w.geo.setFromPoints(
+                wavePts
+              );
+
+            }
+          );
+
+
+          const imgData =
+            imgCtx.getImageData(
+              0,
+              0,
+              128,
+              128
+            );
+
+
+          for (
+            let y = 0;
+            y <= step;
+            y++
+          ) {
+
+            for (
+              let x = 0;
+              x < 128;
+              x++
+            ) {
+
+              const idx =
+                (y * 128 + x) * 4;
+
+
+              imgData.data[idx] =
+                refData.data[idx];
+
+              imgData.data[idx + 1] =
+                refData.data[idx + 1];
+
+              imgData.data[idx + 2] =
+                refData.data[idx + 2];
+
+              imgData.data[idx + 3] =
+                255;
+
+            }
+
           }
+
+
+          imgCtx.putImageData(
+            imgData,
+            0,
+            0
+          );
+
+
+          imgTex.needsUpdate = true;
+
         }
-        imgCtx.putImageData(imgData, 0, 0);
-        imgTex.needsUpdate = true;
-      });
+      );
+
     }
+
+
+    /* =========================================================
+       STAGE 12
+       ========================================================= */
 
     function buildSummary() {
-      const p = createSpinningProton(COLOR_SAGE, 0.8);
+
+      const p =
+        createSpinningProton(
+          COLOR_SAGE,
+          0.8
+        );
+
+
       root.add(p.group);
-      dynamicAnimators.push((t) => p.sphere.rotation.y = t * 4);
+
+
+      dynamicAnimators.push(
+        (t) => {
+
+          p.sphere.rotation.y =
+            t * 4;
+
+        }
+      );
+
     }
+
+
+    /* =========================================================
+       BUILD STAGE
+       ========================================================= */
 
     function buildStage(i) {
+
       clearRoot();
+
+
       const builders = [
-        buildBody, buildProton, buildThermal, buildB0, buildLarmor, buildRfFlip,
-        buildRelaxFid, buildSlice, buildEncode, buildKspace, buildImage, buildSummary
+
+        buildBody,
+        buildProton,
+        buildThermal,
+        buildB0,
+        buildLarmor,
+        buildRfFlip,
+        buildRelaxFid,
+        buildSlice,
+        buildEncode,
+        buildKspace,
+        buildImage,
+        buildSummary
+
       ];
+
+
       builders[i]();
-      controls.target.copy(targetCamLookAt);
+
+
+      controls.target.copy(
+        targetCamLookAt
+      );
+
+
       controls.update();
+
     }
+
+
+    /* =========================================================
+       UI
+       ========================================================= */
 
     const ui = {
-      counter: document.getElementById('counter'), stageNum: document.getElementById('stageNum'),
-      motion: document.getElementById('motion'), kicker: document.getElementById('kicker'),
-      title: document.getElementById('title'), subtitle: document.getElementById('subtitle'),
-      description: document.getElementById('description'), equation: document.getElementById('equation'),
-      rail: document.getElementById('railNav'), slider: document.getElementById('slider'),
-      timelineLabel: document.getElementById('timelineLabel')
+
+      counter:
+        document.getElementById(
+          'counter'
+        ),
+
+      stageNum:
+        document.getElementById(
+          'stageNum'
+        ),
+
+      motion:
+        document.getElementById(
+          'motion'
+        ),
+
+      kicker:
+        document.getElementById(
+          'kicker'
+        ),
+
+      title:
+        document.getElementById(
+          'title'
+        ),
+
+      subtitle:
+        document.getElementById(
+          'subtitle'
+        ),
+
+      description:
+        document.getElementById(
+          'description'
+        ),
+
+      equation:
+        document.getElementById(
+          'equation'
+        ),
+
+      rail:
+        document.getElementById(
+          'railNav'
+        ),
+
+      slider:
+        document.getElementById(
+          'slider'
+        ),
+
+      timelineLabel:
+        document.getElementById(
+          'timelineLabel'
+        )
+
     };
 
-    let index = 0, paused = false;
 
-    ui.rail.innerHTML = stageData.map((s, i) => `<button data-i="${i}">${String(i + 1).padStart(2, '0')}</button>`).join('');
-    ui.rail.querySelectorAll('button').forEach(b => b.onclick = () => setStage(+b.dataset.i));
+    let index = 0;
+    let paused = false;
+
+
+    ui.rail.innerHTML =
+      stageData
+        .map(
+          (s, i) =>
+            `<button data-i="${i}">
+              ${String(i + 1).padStart(2, '0')}
+            </button>`
+        )
+        .join('');
+
+
+    ui.rail
+      .querySelectorAll('button')
+      .forEach(
+        b =>
+          b.onclick =
+            () =>
+              setStage(
+                +b.dataset.i
+              )
+      );
+
 
     function renderText() {
-      const s = stageData[index];
-      ui.counter.textContent = `${String(index + 1).padStart(2, '0')} / ${stageData.length}`;
-      ui.stageNum.textContent = String(index + 1).padStart(2, '0');
-      ui.kicker.textContent = s.kicker;
-      ui.title.textContent = s.title;
-      ui.subtitle.textContent = s.subtitle;
-      ui.description.textContent = s.description;
-      ui.equation.textContent = s.equation;
-      ui.timelineLabel.textContent = s.label.toUpperCase();
-      ui.motion.textContent = paused ? 'PAUSED' : 'PLAYING';
-      ui.rail.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === index));
+
+      const s =
+        stageData[index];
+
+
+      ui.counter.textContent =
+        `${String(index + 1).padStart(2, '0')} / ${stageData.length}`;
+
+
+      ui.stageNum.textContent =
+        String(index + 1).padStart(
+          2,
+          '0'
+        );
+
+
+      ui.kicker.textContent =
+        s.kicker;
+
+
+      ui.title.textContent =
+        s.title;
+
+
+      ui.subtitle.textContent =
+        s.subtitle;
+
+
+      ui.description.textContent =
+        s.description;
+
+
+      ui.equation.textContent =
+        s.equation;
+
+
+      ui.timelineLabel.textContent =
+        s.label.toUpperCase();
+
+
+      ui.motion.textContent =
+        paused
+          ? 'PAUSED'
+          : 'PLAYING';
+
+
+      ui.rail
+        .querySelectorAll('button')
+        .forEach(
+          (b, i) =>
+            b.classList.toggle(
+              'active',
+              i === index
+            )
+        );
+
     }
+
 
     function setStage(i) {
-      index = Math.max(0, Math.min(stageData.length - 1, i));
-      ui.slider.value = index;
+
+      index =
+        Math.max(
+          0,
+          Math.min(
+            stageData.length - 1,
+            i
+          )
+        );
+
+
+      ui.slider.value =
+        index;
+
+
       buildStage(index);
+
+
       renderText();
-      stageSound(stageData[index].id);
+
+
+      stageSound(
+        stageData[index].id
+      );
+
     }
 
-    document.getElementById('next').onclick = () => setStage(index + 1);
-    document.getElementById('prev').onclick = () => setStage(index - 1);
-    ui.slider.oninput = (e) => setStage(+e.target.value);
-    document.getElementById('play').onclick = () => { 
-      ensureAudio(); paused = !paused; renderText(); 
-      if (paused) stopContinuousRf();
-      else stageSound(stageData[index].id);
-    };
 
-    const soundToggle = document.getElementById('soundToggle');
-    if (soundToggle) {
-      soundToggle.onclick = () => {
-        if (!audioCtx) {
-          ensureAudio(); stageSound(stageData[index].id); soundToggle.textContent = 'SOUND ON'; return;
-        }
-        if (audioCtx.state === 'running') {
-          audioCtx.suspend(); soundToggle.textContent = 'SOUND OFF'; stopContinuousRf();
+    /* =========================================================
+       CONTROLS
+       ========================================================= */
+
+    document.getElementById(
+      'next'
+    ).onclick =
+      () =>
+        setStage(index + 1);
+
+
+    document.getElementById(
+      'prev'
+    ).onclick =
+      () =>
+        setStage(index - 1);
+
+
+    ui.slider.oninput =
+      (e) =>
+        setStage(
+          +e.target.value
+        );
+
+
+    document.getElementById(
+      'play'
+    ).onclick =
+      () => {
+
+        ensureAudio();
+
+        paused =
+          !paused;
+
+        renderText();
+
+
+        if (paused) {
+
+          stopContinuousRf();
+
         } else {
-          audioCtx.resume(); soundToggle.textContent = 'SOUND ON'; stageSound(stageData[index].id);
+
+          stageSound(
+            stageData[index].id
+          );
+
         }
+
       };
+
+
+    /* =========================================================
+       SOUND BUTTON
+       ========================================================= */
+
+    const soundToggle =
+      document.getElementById(
+        'soundToggle'
+      );
+
+
+    if (soundToggle) {
+
+      soundToggle.onclick =
+        () => {
+
+          if (!audioCtx) {
+
+            ensureAudio();
+
+            stageSound(
+              stageData[index].id
+            );
+
+            soundToggle.textContent =
+              'SOUND ON';
+
+            return;
+
+          }
+
+
+          if (
+            audioCtx.state ===
+            'running'
+          ) {
+
+            audioCtx.suspend();
+
+            soundToggle.textContent =
+              'SOUND OFF';
+
+            stopContinuousRf();
+
+          } else {
+
+            audioCtx.resume();
+
+            soundToggle.textContent =
+              'SOUND ON';
+
+            stageSound(
+              stageData[index].id
+            );
+
+          }
+
+        };
+
     }
 
-    document.addEventListener('pointerdown', () => { if (!audioCtx) initAudio(); }, { once: true });
 
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') setStage(index + 1);
-      if (e.key === 'ArrowLeft') setStage(index - 1);
-      if (e.code === 'Space') { e.preventDefault(); paused = !paused; renderText(); }
-    });
+    /* =========================================================
+       INITIAL AUDIO
+       ========================================================= */
 
-    window.addEventListener('resize', () => {
-      renderer.setSize(container.clientWidth, container.clientHeight);
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updatePolyMatrix ? camera.updatePolyMatrix() : camera.updateProjectionMatrix();
-    });
+    document.addEventListener(
+      'pointerdown',
+      () => {
 
-    const clock = new THREE.Clock();
+        if (!audioCtx) {
+          initAudio();
+        }
+
+      },
+      {
+        once: true
+      }
+    );
+
+
+    /* =========================================================
+       KEYBOARD
+       ========================================================= */
+
+    window.addEventListener(
+      'keydown',
+      (e) => {
+
+        if (
+          e.key ===
+          'ArrowRight'
+        ) {
+
+          setStage(
+            index + 1
+          );
+
+        }
+
+
+        if (
+          e.key ===
+          'ArrowLeft'
+        ) {
+
+          setStage(
+            index - 1
+          );
+
+        }
+
+
+        if (
+          e.code ===
+          'Space'
+        ) {
+
+          e.preventDefault();
+
+          paused =
+            !paused;
+
+          renderText();
+
+        }
+
+      }
+    );
+
+
+  
+    function resizeRenderer() {
+
+      const width =
+        container.clientWidth;
+
+      const height =
+        container.clientHeight;
+
+
+      if (
+        !width ||
+        !height
+      ) {
+        return;
+      }
+
+
+      renderer.setSize(
+        width,
+        height,
+        false
+      );
+
+
+      camera.aspect =
+        width / height;
+
+
+     
+
+      if (width <= 600) {
+
+        camera.fov = 58;
+
+      } else if (width <= 900) {
+
+        camera.fov = 52;
+
+      } else {
+
+        camera.fov = 45;
+
+      }
+
+
+      camera.updateProjectionMatrix();
+
+    }
+
+
+    window.addEventListener(
+      'resize',
+      resizeRenderer
+    );
+
+
+    window.addEventListener(
+      'orientationchange',
+      () => {
+
+        setTimeout(
+          resizeRenderer,
+          150
+        );
+
+      }
+    );
+
+    const clock =
+      new THREE.Clock();
+
+
     function animate() {
-      requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
 
-      camera.position.lerp(targetCamPos, 0.05);
-      controls.target.lerp(targetCamLookAt, 0.05);
+      requestAnimationFrame(
+        animate
+      );
 
-      if (!paused) { dynamicAnimators.forEach(fn => fn(t)); }
+
+      const t =
+        clock.getElapsedTime();
+
+
+      camera.position.lerp(
+        targetCamPos,
+        0.05
+      );
+
+
+      controls.target.lerp(
+        targetCamLookAt,
+        0.05
+      );
+
+
+      if (!paused) {
+
+        dynamicAnimators.forEach(
+          fn => fn(t)
+        );
+
+      }
+
+
       controls.update();
-      renderer.render(scene, camera);
+
+
+      renderer.render(
+        scene,
+        camera
+      );
+
     }
 
-    buildStage(0); renderText(); animate();
+    buildStage(0);
+
+    renderText();
+
+    resizeRenderer();
+
+    animate();
+
   </script>
+
 </body>
 </html>
